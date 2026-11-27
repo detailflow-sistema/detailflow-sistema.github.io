@@ -1,6 +1,6 @@
 {
-  "versao": "2.0.74",
+  "versao": "2.0.75",
   "url_download": "https://1drv.ms/u/c/f3c742213f7d6f4c/IQBAhxCtQVy1TI-nMY0Yc0cVAenL-Ie_2FC2dKZ1yS2a8CU?e=LBNOEY",
   "url_site": "https://detailflow-sistema.github.io/",
-  "novidades": "Botão 1 clique Reconectar / Novo QR Code em Configurar WhatsApp, correção definitiva da estabilidade da sessão Evolution API e atualização em tempo real do histórico (5s)."
+  "novidades": "Correção do erro ERR_CONNECTION_RESET após inatividade do navegador (Economia de Memória do Chrome/Edge) e servidor HTTPS resiliente."
 }
