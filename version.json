@@ -1,6 +1,6 @@
 {
-  "versao": "2.0.78",
+  "versao": "3.0.00",
   "url_download": "https://1drv.ms/u/c/f3c742213f7d6f4c/IQBAhxCtQVy1TI-nMY0Yc0cVAenL-Ie_2FC2dKZ1yS2a8CU?e=LBNOEY",
   "url_site": "https://detailflow-sistema.github.io/",
-  "novidades": "Versão 2.0.78: Cadastro de Tipos de Veículo no menu Cadastros, pré-seleção automática do Croqui 360° pela Garagem do cliente, novas cores de marcação (Amarelo/Vermelho/Azul/Verde), valores monetários com separador de milhar e fluxo enxuto de Vistoria 360°."
+  "novidades": "Versão 3.0.00: Novo fluxo completo de Orçamentos (com impressão e envio WhatsApp + aprovação em 1 clique), segurança reforçada no SQL Server (autenticação dedicada com senha criptografada DPAPI e bloqueio de acesso Windows), melhorias visuais no Dashboard, barra de progresso, alerta ao fechar aba e exibição da versão na tela de Login."
 }
