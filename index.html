@@ -612,6 +612,241 @@
     </div>
   </div>
 
+  <!-- Download Lead Modal (Notificação privada via ntfy.sh apenas para o proprietário) -->
+  <style>
+    .df-dl-backdrop {
+      position: fixed; inset: 0; z-index: 9999;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center;
+      padding: 18px;
+    }
+    .df-dl-backdrop.open { display: flex; }
+    .df-dl-modal {
+      width: 100%; max-width: 440px;
+      background: linear-gradient(180deg, #0f172a 0%, #0b1220 100%);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 18px;
+      padding: 26px 24px 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      color: #f1f5f9;
+      position: relative;
+      animation: dfModalPop 0.2s ease-out;
+    }
+    @keyframes dfModalPop {
+      from { opacity: 0; transform: translateY(10px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .df-dl-close {
+      position: absolute; top: 14px; right: 14px;
+      width: 32px; height: 32px; border-radius: 50%;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(15, 23, 42, 0.8); color: #cbd5e1;
+      font-size: 16px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .df-dl-close:hover { background: rgba(56, 189, 248, 0.18); color: #fff; }
+    .df-dl-badge {
+      display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: #38bdf8;
+      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .df-dl-modal h3 { margin: 0 0 6px; font-size: 20px; color: #fff; }
+    .df-dl-sub { margin: 0 0 18px; font-size: 13.5px; color: #94a3b8; line-height: 1.45; }
+    .df-dl-field { margin-bottom: 13px; }
+    .df-dl-field label {
+      display: block; font-size: 12.5px; font-weight: 600; color: #cbd5e1; margin-bottom: 5px;
+    }
+    .df-dl-field input {
+      width: 100%; box-sizing: border-box;
+      padding: 11px 13px; border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(15, 23, 42, 0.9); color: #f8fafc;
+      font-size: 14px; outline: none; transition: border-color 0.15s;
+    }
+    .df-dl-field input:focus { border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15); }
+    .df-dl-submit {
+      width: 100%; margin-top: 6px; padding: 13px 16px;
+      border: none; border-radius: 11px; cursor: pointer;
+      background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+      color: #fff; font-size: 15px; font-weight: 700;
+      box-shadow: 0 8px 24px rgba(14, 165, 233, 0.32);
+      transition: transform 0.15s, filter 0.15s;
+    }
+    .df-dl-submit:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .df-dl-submit:disabled { opacity: 0.65; cursor: wait; }
+    .df-dl-privacy {
+      margin: 12px 0 0; font-size: 11.5px; color: #64748b; text-align: center; line-height: 1.4;
+    }
+    .df-dl-done { display: none; text-align: center; padding: 10px 4px 4px; }
+    .df-dl-done.show { display: block; }
+    .df-dl-done h4 { margin: 0 0 8px; font-size: 18px; color: #4ade80; }
+    .df-dl-done p { margin: 0 0 16px; font-size: 13.5px; color: #cbd5e1; line-height: 1.5; }
+  </style>
+
+  <div class="df-dl-backdrop" id="dfDownloadModal" role="dialog" aria-modal="true" aria-labelledby="dfDlTitle">
+    <div class="df-dl-modal">
+      <button type="button" class="df-dl-close" id="dfDlClose" aria-label="Fechar">✕</button>
+      <div id="dfDlFormWrap">
+        <span class="df-dl-badge">Demo Grátis · 30 Dias</span>
+        <h3 id="dfDlTitle">Baixar DetailFlow v3.0.00</h3>
+        <p class="df-dl-sub">Informe seu nome para liberar o instalador completo para Windows (.zip).</p>
+        <form id="dfDlForm" autocomplete="on">
+          <div class="df-dl-field">
+            <label for="dfDlNome">Seu Nome *</label>
+            <input type="text" id="dfDlNome" name="nome" placeholder="Ex.: Carlos Silva" required maxlength="80" />
+          </div>
+          <div class="df-dl-field">
+            <label for="dfDlWhats">Seu WhatsApp (opcional)</label>
+            <input type="tel" id="dfDlWhats" name="whatsapp" placeholder="(11) 99999-9999" maxlength="20" />
+          </div>
+          <div class="df-dl-field">
+            <label for="dfDlEstetica">Nome da Estética / Lava-Rápido (opcional)</label>
+            <input type="text" id="dfDlEstetica" name="estetica" placeholder="Ex.: Studio Car Detail" maxlength="80" />
+          </div>
+          <button type="submit" class="df-dl-submit" id="dfDlBtn">⬇ Liberar Download Agora</button>
+          <p class="df-dl-privacy">🔒 Não enviamos mensagens automáticas nem spam. Download direto e seguro.</p>
+        </form>
+      </div>
+      <div class="df-dl-done" id="dfDlDone">
+        <h4>✅ Download Liberado!</h4>
+        <p>O instalador <strong>DetailFlow v3.0.00</strong> foi aberto em uma nova aba. Se não abriu automaticamente, clique no botão abaixo:</p>
+        <a id="dfDlDirectLink" href="#" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%; justify-content:center;">
+          ⬇ Abrir Link do Instalador (.zip)
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const NTFY_TOPIC = "detailflow-downloads-andre-7x9k2m";
+      const modal = document.getElementById("dfDownloadModal");
+      const closeBtn = document.getElementById("dfDlClose");
+      const formWrap = document.getElementById("dfDlFormWrap");
+      const form = document.getElementById("dfDlForm");
+      const doneBox = document.getElementById("dfDlDone");
+      const directLink = document.getElementById("dfDlDirectLink");
+      const nomeInput = document.getElementById("dfDlNome");
+      const whatsInput = document.getElementById("dfDlWhats");
+      const esteticaInput = document.getElementById("dfDlEstetica");
+      const submitBtn = document.getElementById("dfDlBtn");
+      let targetUrl = "https://1drv.ms/u/c/f3c742213f7d6f4c/IQBAhxCtQVy1TI-nMY0Yc0cVAenL-Ie_2FC2dKZ1yS2a8CU?e=LBNOEY";
+
+      function abrirModal(url) {
+        if (url) targetUrl = url;
+        directLink.href = targetUrl;
+        formWrap.style.display = "block";
+        doneBox.classList.remove("show");
+        submitBtn.disabled = false;
+        submitBtn.textContent = "⬇ Liberar Download Agora";
+        modal.classList.add("open");
+        setTimeout(() => nomeInput.focus(), 80);
+      }
+      function fecharModal() {
+        modal.classList.remove("open");
+      }
+
+      document.querySelectorAll('a[href*="1drv.ms"]').forEach((link) => {
+        if (link.id === "dfDlDirectLink") return;
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          abrirModal(link.href);
+        });
+      });
+
+      closeBtn.addEventListener("click", fecharModal);
+      modal.addEventListener("click", (e) => { if (e.target === modal) fecharModal(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && modal.classList.contains("open")) fecharModal(); });
+
+      whatsInput.addEventListener("input", () => {
+        let v = whatsInput.value.replace(/\D/g, "").slice(0, 11);
+        if (v.length > 6) v = `(${v.slice(0,2)}) ${v.slice(2,7)}-${v.slice(7)}`;
+        else if (v.length > 2) v = `(${v.slice(0,2)}) ${v.slice(2)}`;
+        whatsInput.value = v;
+      });
+
+      function detectarDispositivo() {
+        const ua = navigator.userAgent || "";
+        if (/Android/i.test(ua)) return "Android";
+        if (/iPhone|iPad|iPod/i.test(ua)) return "iPhone/iOS";
+        if (/Windows/i.test(ua)) return "Windows";
+        if (/Mac/i.test(ua)) return "Mac";
+        if (/Linux/i.test(ua)) return "Linux";
+        return "Outro";
+      }
+
+      async function obterCidade() {
+        try {
+          const ctrl = new AbortController();
+          const t = setTimeout(() => ctrl.abort(), 1600);
+          const r = await fetch("https://ipapi.co/json/", { signal: ctrl.signal });
+          clearTimeout(t);
+          if (!r.ok) return "Não informada";
+          const j = await r.json();
+          const partes = [j.city, j.region_code].filter(Boolean);
+          return partes.length ? partes.join("/") : "Não informada";
+        } catch (_) {
+          return "Não informada";
+        }
+      }
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const nome = (nomeInput.value || "").trim();
+        if (!nome) { nomeInput.focus(); return; }
+        const whatsRaw = (whatsInput.value || "").trim();
+        const whatsDigits = whatsRaw.replace(/\D/g, "");
+        const estetica = (esteticaInput.value || "").trim();
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Liberando download...";
+
+        // Abre o download imediatamente no gesto do clique (evita bloqueio de popup)
+        window.open(targetUrl, "_blank", "noopener");
+
+        const cidade = await obterCidade();
+        const agora = new Date().toLocaleString("pt-BR");
+        const dispositivo = detectarDispositivo();
+        const origem = document.referrer ? document.referrer : "Acesso direto";
+
+        const linhas = [
+          `Nome: ${nome}`,
+          `WhatsApp: ${whatsRaw || "Não informado"}`,
+          `Estética: ${estetica || "Não informada"}`,
+          `Local: ${cidade} | ${dispositivo}`,
+          `Origem: ${origem}`,
+          `Data/Hora: ${agora}`
+        ];
+
+        const headers = {
+          "Title": "Novo Download DetailFlow v3.0.00",
+          "Priority": "high",
+          "Tags": "car,inbox_tray"
+        };
+        if (whatsDigits.length >= 10) {
+          const foneWa = whatsDigits.startsWith("55") ? whatsDigits : "55" + whatsDigits;
+          const msgOi = encodeURIComponent(`Olá ${nome}! Vi que você baixou o DetailFlow v3.0.00. Se precisar de ajuda na instalação ou quiser tirar dúvidas, estou por aqui!`);
+          headers["Actions"] = `view, Chamar no WhatsApp, https://wa.me/${foneWa}?text=${msgOi}`;
+        }
+
+        try {
+          await fetch(`https://ntfy.sh/${NTFY_TOPIC}`, {
+            method: "POST",
+            headers,
+            body: linhas.join("\n")
+          });
+        } catch (_) {
+          // Nunca bloqueia o usuário se a rede oscilar
+        }
+
+        formWrap.style.display = "none";
+        doneBox.classList.add("show");
+      });
+    })();
+  </script>
+
   <script src="script.js"></script>
 </body>
 </html>
