@@ -97,6 +97,18 @@ document.addEventListener('DOMContentLoaded', () => {
         'Margem líquida real filtrada por período',
       ],
     },
+    {
+      img: 'assets/images/07_vistoria_360.jpg',
+      windowTitle: 'DetailFlow · Vistoria 360° & Croqui de Avarias',
+      title: 'Croqui 360° Interativo & Proteção Jurídica',
+      desc: 'Diferencial exclusivo: marque riscos, amassados e avarias nos 5 ângulos do veículo (Hatch/Sedan, SUV ou Picape) com assinatura digital do cliente.',
+      bullets: [
+        'Croqui interativo em 5 vistas (Frente, Traseira, Superior e Laterais)',
+        'Modelos específicos para Hatch/Sedan, SUV, Picape e Moto',
+        'Registro de nível de combustível, fotos e assinatura na entrada',
+        'Termo de Vistoria A4 impresso ou enviado direto no WhatsApp',
+      ],
+    },
   ];
 
   const tourTabs = document.querySelectorAll('.tour-tab');
