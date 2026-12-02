@@ -190,7 +190,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const ticket = Number(ticketRange.value);
     const extraReturnPct = Number(returnRange.value);
 
-    carsVal.textContent = `${cars} carros/mês`;
+    carsVal.textContent = `${cars} veículos/mês`;
     ticketVal.textContent = formatBRL(ticket);
     returnVal.textContent = `+${extraReturnPct}% retorno`;
 
