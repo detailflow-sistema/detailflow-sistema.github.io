@@ -1,6 +1,6 @@
 {
-  "versao": "3.1.00",
-  "url_download": "https://github.com/detailflow-sistema/detailflow-sistema.github.io/releases/download/v3.1.00/Instalador_DetailFlow_v3.1.00.zip",
+  "versao": "3.5.00",
+  "url_download": "https://github.com/detailflow-sistema/detailflow-sistema.github.io/releases/download/v3.5.00/Instalador_DetailFlow_v3.5.00.zip",
   "url_site": "https://detailflow-sistema.github.io/",
-  "novidades": "Versão 3.1.00: QR Code Pix dinâmico com configuração bancária, Porte do Veículo e Estado/Sujeira com baixa proporcional de estoque, Clube de Vantagens / Pacotes, Relatório de Diretoria com ordenação, Lembrete de Véspera automático, ícones no menu e atualização automática de tabelas na inicialização."
+  "novidades": "Versão 3.5.00: Otimização extrema de performance na navegação e Agenda Semanal, unificação de contatos no WhatsApp com formatação de telefone e envio pelo celular, congelamento de painéis e melhorias visuais na tela inicial."
 }
