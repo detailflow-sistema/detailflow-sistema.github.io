@@ -1,6 +1,6 @@
 {
-  "versao": "3.5.03",
-  "url_download": "https://github.com/detailflow-sistema/detailflow-sistema.github.io/releases/download/v3.5.03/Instalador_DetailFlow_v3.5.03.zip",
+  "versao": "3.5.04",
+  "url_download": "https://github.com/detailflow-sistema/detailflow-sistema.github.io/releases/download/v3.5.04/Instalador_DetailFlow_v3.5.04.zip",
   "url_site": "https://detailflow-sistema.github.io/",
-  "novidades": "Versão 3.5.03: Auto-ativação automática da licença PRO em reinstalações na mesma máquina e correção na instalação do Python 3.12."
+  "novidades": "Versão 3.5.04: Atualização automática do WSL2 (wsl --update), fotos/mídias nas conversas do WhatsApp, deduplicação de ecos e retorno next_url completo."
 }
