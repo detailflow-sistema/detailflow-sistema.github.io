@@ -1,6 +1,6 @@
 {
-  "versao": "3.5.01",
-  "url_download": "https://github.com/detailflow-sistema/detailflow-sistema.github.io/releases/download/v3.5.01/Instalador_DetailFlow_v3.5.01.zip",
+  "versao": "3.5.02",
+  "url_download": "https://github.com/detailflow-sistema/detailflow-sistema.github.io/releases/download/v3.5.02/Instalador_DetailFlow_v3.5.02.zip",
   "url_site": "https://detailflow-sistema.github.io/",
-  "novidades": "Versão 3.5.01: Kits e Clube integrados ao Orçamento/Recibo/WhatsApp/OS Operacional, melhoria na Vistoria 360° e Certificados, preservação da data original de licença, alinhamento do Caixa/SmartPOS e App Gerencial Mobile."
+  "novidades": "Versão 3.5.02: Base inicial atualizada, correção na detecção/instalação automática do Python 3.12 no instalador e melhorias de estabilidade."
 }
