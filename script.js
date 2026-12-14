@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const tourScreens = [
     {
       img: 'assets/images/01_tela_principal.png',
-      windowTitle: 'DetailFlow · 01_tela_principal.exe',
+      windowTitle: 'DetailFlowCRM · 01_tela_principal.exe',
       title: '1. Recepção & Acesso Instantâneo',
       desc: 'Inicie o atendimento em segundos sem depender de navegador ou internet. Tudo organizado para recepção ágil assim que o cliente chega.',
       bullets: [
@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       img: 'assets/images/02_dashboard_agendamentos.png',
-      windowTitle: 'DetailFlow · Dashboard & Agendamentos',
+      windowTitle: 'DetailFlowCRM · Dashboard & Agendamentos',
       title: '2. Chegada do Cliente, Agenda & Aplicador',
       desc: 'Localize o agendamento ou crie a lavagem/orçamento na hora, definindo porte do veículo, nível de sujeira, clube e aplicador responsável.',
       bullets: [
@@ -51,7 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       img: 'assets/images/07_vistoria_360.jpg',
-      windowTitle: 'DetailFlow · Vistoria 360° & Croqui de Avarias',
+      windowTitle: 'DetailFlowCRM · Vistoria 360° & Croqui de Avarias',
       title: '3. Check-in do Veículo: Croqui 360° & Assinatura',
       desc: 'Antes de iniciar o serviço, marque riscos, amassados e avarias nos 5 ângulos do veículo (Hatch/Sedan, SUV, Picape ou Moto) e colha a assinatura do cliente.',
       bullets: [
@@ -63,7 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       img: 'assets/images/03_lista_agendamentos.png',
-      windowTitle: 'DetailFlow · Execução, OS & Fotos Antes/Depois',
+      windowTitle: 'DetailFlowCRM · Execução, OS & Fotos Antes/Depois',
       title: '4. Execução do Serviço, Fotos & Ordem de Serviço',
       desc: 'Acompanhe o andamento no box, registre fotos otimizadas de Antes e Depois, dê baixa proporcional no estoque ao concluir e imprima a OS.',
       bullets: [
@@ -75,7 +75,7 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       img: 'assets/images/04_caixa.png',
-      windowTitle: 'DetailFlow · Frente de Caixa, Pix & SmartPOS',
+      windowTitle: 'DetailFlowCRM · Frente de Caixa, Pix & SmartPOS',
       title: '5. Recebimento: QR Code Pix, SmartPOS & Recibo',
       desc: 'Ao finalizar o atendimento, gere o QR Code Pix oficial na tela ou cobre direto na maquininha Mercado Pago / Pagar.me e envie o comprovante no WhatsApp.',
       bullets: [
@@ -87,7 +87,7 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       img: 'assets/images/05_fluxo_caixa.png',
-      windowTitle: 'DetailFlow · Fluxo de Caixa & Equipe',
+      windowTitle: 'DetailFlowCRM · Fluxo de Caixa & Equipe',
       title: '6. Fechamento do Dia: Fluxo de Caixa & Vales',
       desc: 'Confira todas as entradas do dia, despesas, comissões dos aplicadores e vales de funcionários com rastreabilidade total.',
       bullets: [
@@ -99,7 +99,7 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       img: 'assets/images/06_custos_lucro.png',
-      windowTitle: 'DetailFlow · Custos, Consumo & Lucro Real',
+      windowTitle: 'DetailFlowCRM · Custos, Consumo & Lucro Real',
       title: '7. Pós-Atendimento: Consumo & Lucro Líquido Real',
       desc: 'Analise quanto cada atendimento deixou de lucro líquido real após insumos e comissões, além do lucro por hora de box e retorno de clientes.',
       bullets: [
@@ -143,7 +143,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const openLightbox = (src, alt) => {
     lightboxImg.src = src;
-    lightboxImg.alt = alt || 'Tela do DetailFlow';
+    lightboxImg.alt = alt || 'Tela do DetailFlowCRM';
     lightbox.classList.add('open');
   };
 
