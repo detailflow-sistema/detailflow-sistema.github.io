@@ -1,9 +1,9 @@
 {
-  "versao": "3.5.12",
+  "versao": "3.5.13",
   "versao_instalador": "3.0.1",
-  "url_download": "https://github.com/detailflow-sistema/detailflow-sistema.github.io/releases/download/v3.5.12/Instalador_DetailFlow_v3.5.12.zip",
+  "url_download": "https://github.com/detailflow-sistema/detailflow-sistema.github.io/releases/download/v3.5.13/Instalador_DetailFlow_v3.5.13.zip",
   "url_site": "https://detailflow-sistema.github.io/",
-  "novidades": "Versão 3.5.12: Endurecimento de segurança do sistema de licenças (validação Ed25519 no servidor, anti-replay, trava de relógio UTC e suporte a planos com vencimento).",
-  "url_update": "https://github.com/detailflow-sistema/detailflow-sistema.github.io/releases/download/v3.5.12/Update_DetailFlow_v3.5.12.zip",
-  "sha256_update": "b9f41c2d78ee83066ff8afc6347855e0580eadf3dec851da06fedf02d4cf45f4"
+  "novidades": "Versão 3.5.13: Instalador ultraleve (~147 MB) com SQL Server Express LocalDB (redução de ~85% no download e ~90% no espaço em disco) e limpeza de arquivos duplicados.",
+  "url_update": "https://github.com/detailflow-sistema/detailflow-sistema.github.io/releases/download/v3.5.13/Update_DetailFlow_v3.5.13.zip",
+  "sha256_update": "3d34a41d257ba2a25ac39ed8a94e7f69862552b8d925427c8f51a5dff630e70a"
 }
