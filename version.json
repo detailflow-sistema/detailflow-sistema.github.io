@@ -1,9 +1,9 @@
 {
-  "versao": "3.5.10",
+  "versao": "3.5.11",
   "versao_instalador": "3.0.1",
-  "url_download": "https://github.com/detailflow-sistema/detailflow-sistema.github.io/releases/download/v3.5.10/Instalador_DetailFlow_v3.5.10.zip",
+  "url_download": "https://github.com/detailflow-sistema/detailflow-sistema.github.io/releases/download/v3.5.11/Instalador_DetailFlow_v3.5.11.zip",
   "url_site": "https://detailflow-sistema.github.io/",
-  "novidades": "Versão 3.5.10: Bloqueio do painel Financeiro / Pagamento até o status Concluído e novo sistema de Crash Report e Log de Erros em arquivo (logs/ultimo_erro.txt e logs/erros_detailflow.log).",
-  "url_update": "https://github.com/detailflow-sistema/detailflow-sistema.github.io/releases/download/v3.5.10/Update_DetailFlow_v3.5.10.zip",
-  "sha256_update": "30f65e9fdb02f4f985a96d4b8993e9ead5f318f22d5ea917086bf7134a1cecb2"
+  "novidades": "Versão 3.5.11: Login obrigatório sempre que o sistema for fechado e reaberto, invalidando sessões antigas a cada inicialização do servidor.",
+  "url_update": "https://github.com/detailflow-sistema/detailflow-sistema.github.io/releases/download/v3.5.11/Update_DetailFlow_v3.5.11.zip",
+  "sha256_update": "b648cdadfc0a0790581905ffc7004a022f8ad16bb524e97db854a90374dcc73a"
 }
