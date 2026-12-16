@@ -1,863 +1,837 @@
-﻿<!DOCTYPE html>
-<html lang="pt-BR">
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>DetailFlowCRM — Sistema Completo para Estética Automotiva e Lava-Rápido</title>
+  <title>DetailFlowCRM — Controle Operacional para Estética Automotiva e Detailing</title>
   <meta
     name="description"
-    content="Controle total da sua Estética Automotiva: Agenda, Vistoria Digital com Fotos Antes e Depois, SmartPOS, Caixa, Consumo por Lavagem, Lucro Real e WhatsApp Automático. Roda 100% local no seu PC. Teste grátis por 30 dias."
+    content="Controle total do pátio, agendamentos multi-dias por box, permissões por cargo, vistoria 360° e margem financeira. Sistema 100% local para Windows. Demo grátis de 30 dias."
   />
   <link rel="icon" type="image/png" href="assets/images/detailflow_icon.png" />
 
-  <!-- Google Fonts -->
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css?v=3.1.02" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            slatebg: '#0B0F17',
+            panel: '#101622',
+            panelAlt: '#131B2B',
+            cobalt: {
+              600: '#2563EB',
+              700: '#1D4ED8',
+              900: '#1E3A8A',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #0B0F17;
+      color: #E2E8F0;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      -webkit-font-smoothing: antialiased;
+    }
+    .blueprint-grid {
+      background-image:
+        linear-gradient(to right, rgba(30, 41, 59, 0.32) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 41, 59, 0.32) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+  </style>
 </head>
-<body>
+<body class="min-h-screen flex flex-col selection:bg-cobalt-600 selection:text-white">
+
   <!-- Navbar -->
-  <header class="navbar" id="navbar">
-    <div class="container nav-inner">
-      <a href="#topo" class="brand" aria-label="DetailFlowCRM Início">
-        <img src="assets/images/detailflow_logo_claro.png" alt="Logo DetailFlowCRM" class="brand-logo" />
+  <header class="sticky top-0 z-40 bg-[#0B0F17]/95 backdrop-blur-sm border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#topo" class="flex items-center gap-3 shrink-0" aria-label="DetailFlowCRM Início">
+        <img src="assets/images/detailflow_logo_claro.png" alt="DetailFlowCRM" class="h-8 w-auto" />
+        <span class="hidden sm:inline-block font-mono text-[11px] text-slate-400 border border-slate-800 bg-panel px-2 py-0.5 rounded">
+          v3.5.13
+        </span>
       </a>
 
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#diferenciais">Diferenciais</a></li>
-        <li><a href="#telas">Telas do Sistema</a></li>
-        <li><a href="#modulos">Módulos</a></li>
-        <li><a href="#simulador">Simulador de Lucro</a></li>
-        <li><a href="#comparativo">Comparativo</a></li>
-        <li><a href="#faq">Dúvidas</a></li>
-      </ul>
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-400">
+        <a href="#interface" class="hover:text-slate-100 transition-colors duration-150">Interface</a>
+        <a href="#diferenciais" class="hover:text-slate-100 transition-colors duration-150">Diferenciais</a>
+        <a href="#especificacoes" class="hover:text-slate-100 transition-colors duration-150">Especificações</a>
+        <a href="#download" class="hover:text-slate-100 transition-colors duration-150">Download</a>
+      </nav>
 
-      <div class="nav-actions">
-        <a href="#telas" class="btn btn-ghost btn-sm">Ver Telas</a>
+      <div class="flex items-center gap-3">
         <a
-          href="https://github.com/detailflow-sistema/detailflow-sistema.github.io/releases/download/v3.5.12/Instalador_DetailFlow_v3.5.12.zip"
+          href="https://github.com/detailflow-sistema/detailflow-sistema.github.io/releases/download/v3.5.13/Instalador_DetailFlow_v3.5.13.zip"
           target="_blank"
           rel="noopener"
-          class="btn btn-primary btn-sm"
+          class="df-download-trigger inline-flex items-center gap-2 bg-cobalt-600 hover:bg-cobalt-700 text-white text-sm font-semibold px-4 py-2 rounded border border-cobalt-600 transition-colors duration-150"
         >
-          Baixar Demo 30 Dias
+          <span>Baixar v3.5.13</span>
+          <span class="hidden sm:inline font-mono text-xs text-blue-100 opacity-90">· 30d Grátis</span>
         </a>
-        <button class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu">
-          <span></span><span></span><span></span>
+
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          class="md:hidden inline-flex items-center justify-center p-2 rounded border border-slate-800 text-slate-300 hover:bg-panel transition-colors duration-150"
+          aria-label="Abrir menu"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
         </button>
       </div>
     </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-800 bg-[#0B0F17] px-4 py-3 space-y-2 text-sm">
+      <a href="#interface" class="block py-1.5 text-slate-300 hover:text-white">Interface</a>
+      <a href="#diferenciais" class="block py-1.5 text-slate-300 hover:text-white">Diferenciais</a>
+      <a href="#especificacoes" class="block py-1.5 text-slate-300 hover:text-white">Especificações</a>
+      <a href="#download" class="block py-1.5 text-slate-300 hover:text-white">Download</a>
+    </div>
   </header>
 
-  <!-- Hero -->
-  <section class="hero" id="topo">
-    <div class="hero-bg" aria-hidden="true"></div>
-    <div class="container hero-grid">
-      <div class="hero-content">
-        <div class="eyebrow">
-          <span class="eyebrow-dot"></span>
-          100% Local · Funciona Até Sem Internet · 30 Dias Grátis
-        </div>
-        <h1 class="hero-title">
-          Controle total da sua <span class="gradient-text">Estética Automotiva</span>. Do agendamento ao lucro real.
-        </h1>
-        <p class="hero-desc">
-          Esqueça cadernos, planilhas e sistemas lentos na nuvem. O <strong>DetailFlowCRM</strong> une
-          <strong>Agenda &amp; Orçamentos, Vistoria 360° com Assinatura, Clube de Vantagens, QR Code Pix, SmartPOS, WhatsApp Automático e Lucro Real por Hora de Box</strong>
-          direto no seu computador.
-        </p>
-
-        <div class="hero-ctas">
-          <a
-            href="https://github.com/detailflow-sistema/detailflow-sistema.github.io/releases/download/v3.5.12/Instalador_DetailFlow_v3.5.12.zip"
-            target="_blank"
-            rel="noopener"
-            class="btn btn-primary"
-          >
-            ⬇ Baixar Instalador v3.5.12 (Demo 30 Dias)
-          </a>
-          <a href="#telas" class="btn btn-ghost">
-            Explorar Telas Reais
-          </a>
-        </div>
-
-        <div class="hero-trust">
-          <div class="trust-item"><span class="trust-icon">✓</span> Roda 100% no seu PC (offline-first)</div>
-          <div class="trust-item"><span class="trust-icon">✓</span> Vistoria 360° + croqui 5 vistas + assinatura</div>
-          <div class="trust-item"><span class="trust-icon">✓</span> QR Code Pix + SmartPOS Mercado Pago &amp; Pagar.me</div>
-          <div class="trust-item"><span class="trust-icon">✓</span> Clube de Vantagens, Orçamentos e Relatório de Diretoria</div>
-        </div>
-      </div>
-
-      <div class="hero-visual">
-        <div class="floating-badge top-left">
-          <div>
-            <div class="badge-kpi">100% Offline</div>
-            <div class="badge-label">Zero travamento se<br />a internet cair</div>
+  <main class="flex-1">
+    <!-- Hero Section -->
+    <section id="topo" class="relative border-b border-slate-800 blueprint-grid">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-14 lg:pt-24 lg:pb-20">
+        <div class="max-w-4xl">
+          <div class="inline-flex items-center gap-2.5 px-3 py-1 rounded border border-slate-800 bg-panel text-xs font-mono text-slate-300 mb-6">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span>SISTEMA DE GESTÃO PARA ESTÉTICA AUTOMOTIVA · WINDOWS LOCAL</span>
           </div>
-        </div>
 
-        <div class="window-frame">
-          <div class="window-bar">
-            <div class="window-dots"><span></span><span></span><span></span></div>
-            <span class="window-title">DetailFlowCRM · Dashboard em Tempo Real</span>
+          <h1 class="font-display text-3xl sm:text-5xl lg:text-[54px] font-extrabold text-white tracking-[-0.03em] leading-[1.08] mb-6">
+            Controle total do pátio, agendamentos de múltiplos dias e equipe — sem planilhas ou papel.
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-400 leading-relaxed max-w-3xl mb-8">
+            O <strong class="text-slate-200 font-semibold">DetailFlowCRM</strong> organiza a operação real do seu estúdio: trava boxes por 2 a 4 dias para PPF e vitrificação, separa a visão do aplicador da visão financeira do gerente e registra o histórico completo de cada veículo pela placa. Roda 100% local no seu PC, sem depender de internet.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 mb-12">
+            <a
+              href="https://github.com/detailflow-sistema/detailflow-sistema.github.io/releases/download/v3.5.13/Instalador_DetailFlow_v3.5.13.zip"
+              target="_blank"
+              rel="noopener"
+              class="df-download-trigger inline-flex items-center justify-center gap-2.5 bg-cobalt-600 hover:bg-cobalt-700 text-white font-semibold text-sm sm:text-base px-6 py-3 rounded border border-cobalt-600 transition-colors duration-150"
+            >
+              <span>Baixar Instalador v3.5.13</span>
+              <span class="font-mono text-xs bg-cobalt-900/80 px-2 py-0.5 rounded text-blue-100">30 DIAS GRÁTIS</span>
+            </a>
+
+            <a
+              href="#interface"
+              class="inline-flex items-center justify-center gap-2 bg-panel hover:bg-panelAlt text-slate-200 font-medium text-sm sm:text-base px-5 py-3 rounded border border-slate-800 transition-colors duration-150"
+            >
+              <span>Inspecionar Painel Operacional</span>
+            </a>
           </div>
-          <div class="window-body">
-            <img
-              src="assets/images/02_dashboard_agendamentos.png"
-              alt="Dashboard e Agendamentos em Tempo Real do DetailFlowCRM"
-              class="zoomable-img"
-            />
-          </div>
-        </div>
 
-        <div class="floating-badge bottom-right">
-          <div>
-            <div class="badge-kpi">Lucro Real</div>
-            <div class="badge-label">Custo exato de produto<br />por lavagem e serviço</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Diferenciais -->
-  <section class="section section-alt" id="diferenciais">
-    <div class="container">
-      <div class="section-header">
-        <span class="eyebrow">O Diferencial DetailFlowCRM</span>
-        <h2 class="section-title">Por que estéticas profissionais trocam planilhas e nuvem pelo DetailFlowCRM?</h2>
-        <p class="section-subtitle">
-          Desenvolvido na rotina real de Estéticas Automotivas e Lava-Rápidos para resolver o que outros sistemas ignoram: velocidade sem internet, proteção jurídica na vistoria e lucro líquido real.
-        </p>
-      </div>
-
-      <div class="bento-grid">
-        <article class="bento-card">
-          <div class="bento-icon">⚡</div>
-          <span class="bento-tag">Diferencial 01 · Arquitetura Local</span>
-          <h3>100% Instalado no PC — Funciona Mesmo Sem Internet</h3>
-          <p>
-            Caiu o Wi-Fi da loja no sábado de pico? Com sistemas web você para de atender. O DetailFlowCRM roda direto no seu computador com resposta instantânea, banco local seguro e acesso pelo App Gerencial Mobile na rede interna.
-          </p>
-        </article>
-
-        <article class="bento-card emerald">
-          <div class="bento-icon">📊</div>
-          <span class="bento-tag">Diferencial 02 · Inteligência &amp; Diretoria</span>
-          <h3>Lucro Líquido Real por Hora de Box, Porte e Sujeira</h3>
-          <p>
-            Ajuste automático de preço e consumo de insumos conforme o <strong>Porte do Veículo</strong> e o <strong>Nível de Sujeira</strong>. Acompanhe na tela <strong>Custos &amp; Lucro</strong> e no <strong>Relatório de Diretoria</strong> o lucro real por hora de box, Top 20 clientes e resgate de clientes sumidos.
-          </p>
-        </article>
-
-        <article class="bento-card">
-          <div class="bento-icon">🛡️</div>
-          <span class="bento-tag">Diferencial 03 · Blindagem Jurídica</span>
-          <h3>Vistoria 360° com Croqui 5 Vistas &amp; Assinatura Digital</h3>
-          <p>
-            Acabe com prejuízos de clientes alegando riscos novos. Marque avarias no croqui interativo (Hatch/Sedan, SUV, Picape e Moto), registre combustível, fotos Antes/Depois, colha a <strong>assinatura digital na tela</strong> e emita o Termo A4.
-          </p>
-        </article>
-
-        <article class="bento-card emerald">
-          <div class="bento-icon">💬</div>
-          <span class="bento-tag">Diferencial 04 · Pagamento &amp; Recorrência</span>
-          <h3>QR Code Pix, SmartPOS, Clube de Vantagens &amp; WhatsApp</h3>
-          <p>
-            Gere <strong>QR Code Pix oficial</strong> na hora ou cobre na maquininha (Mercado Pago / Pagar.me), venda pacotes no <strong>Clube de Vantagens</strong>, envie orçamentos e dispare lembretes de véspera e pós-venda automáticos no WhatsApp.
-          </p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Tour Interativo pelas Telas -->
-  <section class="section" id="telas">
-    <div class="container">
-      <div class="section-header">
-        <span class="eyebrow">Conheça Por Dentro</span>
-        <h2 class="section-title">Tour interativo pelas telas reais do DetailFlowCRM</h2>
-        <p class="section-subtitle">
-          Clique nas abas abaixo para navegar pelas telas reais do sistema e clique na imagem para ampliar em tela cheia.
-        </p>
-      </div>
-
-      <div class="tour-wrapper">
-        <div class="tour-tabs" role="tablist" aria-label="Telas do DetailFlowCRM">
-          <button class="tour-tab active" data-index="0" role="tab">
-            <span class="tour-tab-num">01 · RECEPÇÃO</span>
-            <span class="tour-tab-title">Tela Principal</span>
-            <span class="tour-tab-sub">Abertura rápida no atendimento</span>
-          </button>
-          <button class="tour-tab" data-index="1" role="tab">
-            <span class="tour-tab-num">02 · CHEGADA &amp; AGENDA</span>
-            <span class="tour-tab-title">Dashboard &amp; Agendamentos</span>
-            <span class="tour-tab-sub">Cliente chega, box e aplicador</span>
-          </button>
-          <button class="tour-tab" data-index="2" role="tab">
-            <span class="tour-tab-num">03 · CHECK-IN 360°</span>
-            <span class="tour-tab-title">Croqui 360° &amp; Avarias</span>
-            <span class="tour-tab-sub">5 ângulos, checklist e assinatura</span>
-          </button>
-          <button class="tour-tab" data-index="3" role="tab">
-            <span class="tour-tab-num">04 · EXECUÇÃO &amp; OS</span>
-            <span class="tour-tab-title">Lista de OS &amp; Fotos</span>
-            <span class="tour-tab-sub">Antes/Depois e impressão A4/80mm</span>
-          </button>
-          <button class="tour-tab" data-index="4" role="tab">
-            <span class="tour-tab-num">05 · RECEBIMENTO</span>
-            <span class="tour-tab-title">Caixa, Pix &amp; SmartPOS</span>
-            <span class="tour-tab-sub">QR Code Pix, maquininha e WhatsApp</span>
-          </button>
-          <button class="tour-tab" data-index="5" role="tab">
-            <span class="tour-tab-num">06 · FECHAMENTO</span>
-            <span class="tour-tab-title">Fluxo de Caixa &amp; Vales</span>
-            <span class="tour-tab-sub">Entradas, saídas e equipe</span>
-          </button>
-          <button class="tour-tab" data-index="6" role="tab">
-            <span class="tour-tab-num">07 · RESULTADO REAL</span>
-            <span class="tour-tab-title">Custos &amp; Lucro Real</span>
-            <span class="tour-tab-sub">Consumo por lavagem e margem líquida</span>
-          </button>
-        </div>
-
-        <div class="tour-stage">
-          <div class="window-frame">
-            <div class="window-bar">
-              <div class="window-dots"><span></span><span></span><span></span></div>
-              <span class="window-title" id="tourWindowTitle">DetailFlowCRM · 01_tela_principal.exe</span>
+          <!-- Technical Spec Strip -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 border border-slate-800 bg-panel divide-y sm:divide-y-0 sm:divide-x divide-slate-800 rounded">
+            <div class="p-3.5">
+              <div class="font-mono text-[11px] text-slate-500 uppercase">Arquitetura</div>
+              <div class="font-mono text-xs sm:text-sm text-slate-200 font-semibold mt-0.5">100% Local (Offline)</div>
             </div>
-            <div class="window-body">
-              <img
-                id="tourImg"
-                src="assets/images/01_tela_principal.png"
-                alt="Tela Principal do DetailFlowCRM"
-                class="zoomable-img"
-              />
+            <div class="p-3.5">
+              <div class="font-mono text-[11px] text-slate-500 uppercase">Agendamento</div>
+              <div class="font-mono text-xs sm:text-sm text-slate-200 font-semibold mt-0.5">Multi-dias por Box</div>
+            </div>
+            <div class="p-3.5">
+              <div class="font-mono text-[11px] text-slate-500 uppercase">Rastreabilidade</div>
+              <div class="font-mono text-xs sm:text-sm text-slate-200 font-semibold mt-0.5">Histórico por Placa</div>
+            </div>
+            <div class="p-3.5">
+              <div class="font-mono text-[11px] text-slate-500 uppercase">Licença Demo</div>
+              <div class="font-mono text-xs sm:text-sm text-emerald-400 font-semibold mt-0.5">30 Dias Completos</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive UI Mockup Section -->
+    <section id="interface" class="py-16 lg:py-20 border-b border-slate-800 bg-[#0B0F17]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <div class="font-mono text-xs text-cobalt-600 uppercase tracking-wider mb-2">TELEMETRIA OPERACIONAL</div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white tracking-[-0.03em]">
+              Visão real do pátio, agenda multi-dias e margem por box
+            </h2>
+          </div>
+          <p class="text-sm text-slate-400 max-w-md">
+            Alterne entre as abas do painel abaixo para inspecionar como o DetailFlowCRM controla serviços longos sem conflito de agenda.
+          </p>
+        </div>
+
+        <!-- Instrument Panel Mockup -->
+        <div class="border border-slate-800 bg-panel rounded-md overflow-hidden">
+          <!-- Window Top Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 border-b border-slate-800 bg-[#0E1420]">
+            <div class="flex items-center gap-3">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+              </div>
+              <span class="font-mono text-xs text-slate-400">detailflow-crm://operacao-patio</span>
+            </div>
+
+            <!-- Interactive Tabs -->
+            <div class="flex items-center gap-1 bg-[#0B0F17] p-1 rounded border border-slate-800" role="tablist">
+              <button
+                type="button"
+                class="mockup-tab px-3 py-1.5 rounded text-xs font-medium transition-colors duration-150 bg-cobalt-600 text-white"
+                data-tab="timeline"
+                role="tab"
+                aria-selected="true"
+              >
+                Linha do Tempo (3 Dias)
+              </button>
+              <button
+                type="button"
+                class="mockup-tab px-3 py-1.5 rounded text-xs font-medium transition-colors duration-150 text-slate-400 hover:text-white"
+                data-tab="patio"
+                role="tab"
+                aria-selected="false"
+              >
+                Pátio &amp; Boxes
+              </button>
+              <button
+                type="button"
+                class="mockup-tab px-3 py-1.5 rounded text-xs font-medium transition-colors duration-150 text-slate-400 hover:text-white"
+                data-tab="financeiro"
+                role="tab"
+                aria-selected="false"
+              >
+                Financeiro &amp; Margem
+              </button>
             </div>
           </div>
 
-          <div class="tour-stage-meta">
-            <div class="tour-stage-info">
-              <h3 id="tourTitle">Tela Principal &amp; Acesso Instantâneo</h3>
-              <p id="tourDesc">
-                Inicie o atendimento em segundos sem depender de navegador ou internet. Tudo organizado para recepção ágil.
+          <!-- TAB 1: Linha do Tempo (3 Dias) -->
+          <div id="tab-timeline" class="tab-panel active">
+            <div class="overflow-x-auto">
+              <div class="min-w-[760px]">
+                <!-- Grid Header -->
+                <div class="grid grid-cols-12 border-b border-slate-800 bg-[#0E1420] text-xs font-mono text-slate-400">
+                  <div class="col-span-3 px-4 py-2.5 border-r border-slate-800">BOX / RECURSOS</div>
+                  <div class="col-span-3 px-4 py-2.5 border-r border-slate-800 flex justify-between">
+                    <span>SEG 14/12</span><span class="text-slate-600">08:00–18:00</span>
+                  </div>
+                  <div class="col-span-3 px-4 py-2.5 border-r border-slate-800 flex justify-between">
+                    <span>TER 15/12</span><span class="text-slate-600">08:00–18:00</span>
+                  </div>
+                  <div class="col-span-3 px-4 py-2.5 flex justify-between">
+                    <span>QUA 16/12</span><span class="text-slate-600">08:00–18:00</span>
+                  </div>
+                </div>
+
+                <!-- BOX 01: 3-Day PPF -->
+                <div class="grid grid-cols-12 border-b border-slate-800 items-center">
+                  <div class="col-span-3 px-4 py-4 border-r border-slate-800">
+                    <div class="font-mono text-xs font-semibold text-white">BOX-01 · CLIMATIZADO</div>
+                    <div class="text-xs text-slate-500 mt-0.5">Aplicador: Rafael M.</div>
+                  </div>
+                  <div class="col-span-9 p-2.5">
+                    <button
+                      type="button"
+                      class="timeline-item w-full text-left bg-panelAlt hover:bg-[#172236] border border-cobalt-600/60 rounded px-3.5 py-2.5 transition-colors duration-150"
+                      data-plate="BRA-2E19"
+                      data-car="Porsche 911 Carrera S"
+                      data-service="PPF Full Front + Capô + Para-lamas (3 dias)"
+                      data-status="Cura PPF · Dia 2/3"
+                      data-value="R$ 8.400,00"
+                    >
+                      <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                          <span class="font-mono text-xs bg-[#0B0F17] border border-slate-700 px-2 py-0.5 rounded text-slate-200">BRA-2E19</span>
+                          <span class="text-sm font-semibold text-white">Porsche 911 Carrera S — PPF Full Front</span>
+                        </div>
+                        <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/30">
+                          Cura PPF · 3 dias
+                        </span>
+                      </div>
+                      <div class="mt-2 flex items-center justify-between text-xs font-mono text-slate-400">
+                        <span>TRAVA DE BOX: SEG 08:00 → QUA 17:30</span>
+                        <span class="text-slate-200">R$ 8.400,00</span>
+                      </div>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- BOX 02: 2-Day Ceramic + 1-Day Delivery -->
+                <div class="grid grid-cols-12 border-b border-slate-800 items-center">
+                  <div class="col-span-3 px-4 py-4 border-r border-slate-800">
+                    <div class="font-mono text-xs font-semibold text-white">BOX-02 · POLIMENTO</div>
+                    <div class="text-xs text-slate-500 mt-0.5">Aplicador: Lucas T.</div>
+                  </div>
+                  <div class="col-span-6 p-2.5 border-r border-slate-800">
+                    <button
+                      type="button"
+                      class="timeline-item w-full text-left bg-panelAlt hover:bg-[#172236] border border-slate-700 rounded px-3.5 py-2.5 transition-colors duration-150"
+                      data-plate="FGT-9K41"
+                      data-car="BMW M340i xDrive"
+                      data-service="Correção de Verniz 3 Etapas + Vitrificação 9H (2 dias)"
+                      data-status="Em Polimento · Etapa 2/3"
+                      data-value="R$ 3.650,00"
+                    >
+                      <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                          <span class="font-mono text-xs bg-[#0B0F17] border border-slate-700 px-2 py-0.5 rounded text-slate-200">FGT-9K41</span>
+                          <span class="text-sm font-semibold text-white">BMW M340i — Vitrificação 9H</span>
+                        </div>
+                        <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/30">
+                          Em Polimento
+                        </span>
+                      </div>
+                      <div class="mt-2 flex items-center justify-between text-xs font-mono text-slate-400">
+                        <span>SEG 08:30 → TER 18:00</span>
+                        <span class="text-slate-200">R$ 3.650,00</span>
+                      </div>
+                    </button>
+                  </div>
+                  <div class="col-span-3 p-2.5">
+                    <button
+                      type="button"
+                      class="timeline-item w-full text-left bg-panelAlt hover:bg-[#172236] border border-emerald-500/40 rounded px-3 py-2.5 transition-colors duration-150"
+                      data-plate="QWE-4A88"
+                      data-car="Audi Q5 S-Line"
+                      data-service="Higienização Interna + Ozônio"
+                      data-status="Aguardando Entrega"
+                      data-value="R$ 780,00"
+                    >
+                      <div class="flex items-center justify-between gap-1">
+                        <span class="font-mono text-xs text-slate-200">QWE-4A88</span>
+                        <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                          Pronto
+                        </span>
+                      </div>
+                      <div class="text-xs font-semibold text-white mt-1 truncate">Audi Q5 · Higienização</div>
+                      <div class="text-[11px] font-mono text-slate-400 mt-1">R$ 780,00</div>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- BOX 03: Quick Wash + Available -->
+                <div class="grid grid-cols-12 items-center">
+                  <div class="col-span-3 px-4 py-4 border-r border-slate-800">
+                    <div class="font-mono text-xs font-semibold text-white">BOX-03 · DETALHAMENTO</div>
+                    <div class="text-xs text-slate-500 mt-0.5">Aplicador: Bruno S.</div>
+                  </div>
+                  <div class="col-span-3 p-2.5 border-r border-slate-800">
+                    <button
+                      type="button"
+                      class="timeline-item w-full text-left bg-panelAlt hover:bg-[#172236] border border-slate-700 rounded px-3 py-2.5 transition-colors duration-150"
+                      data-plate="HJK-7C12"
+                      data-car="Jeep Compass Limited"
+                      data-service="Lavagem Técnica + Descontaminação"
+                      data-status="Aguardando Entrega"
+                      data-value="R$ 420,00"
+                    >
+                      <div class="flex items-center justify-between gap-1">
+                        <span class="font-mono text-xs text-slate-200">HJK-7C12</span>
+                        <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                          Entrega
+                        </span>
+                      </div>
+                      <div class="text-xs font-semibold text-white mt-1 truncate">Jeep Compass · Técnica</div>
+                      <div class="text-[11px] font-mono text-slate-400 mt-1">R$ 420,00</div>
+                    </button>
+                  </div>
+                  <div class="col-span-6 p-2.5">
+                    <div class="border border-dashed border-slate-800 rounded px-3.5 py-3 text-xs font-mono text-slate-500 flex items-center justify-between">
+                      <span>BOX-03 LIVRE · TER 08:00 – QUA 18:00</span>
+                      <span class="text-slate-400">+ Disponível para agendamento</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Inspector Footer -->
+            <div id="timelineInspector" class="border-t border-slate-800 bg-[#0E1420] px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+              <div class="flex flex-wrap items-center gap-3">
+                <span class="font-mono text-slate-500 uppercase">Selecionado:</span>
+                <span id="inspPlate" class="font-mono bg-panel border border-slate-700 px-2 py-0.5 rounded text-white">BRA-2E19</span>
+                <span id="inspCar" class="font-semibold text-slate-200">Porsche 911 Carrera S</span>
+                <span class="text-slate-600">|</span>
+                <span id="inspService" class="text-slate-400">PPF Full Front + Capô + Para-lamas (3 dias)</span>
+              </div>
+              <div class="flex items-center gap-3 font-mono">
+                <span id="inspStatus" class="text-amber-400">Cura PPF · Dia 2/3</span>
+                <span id="inspValue" class="text-white font-semibold">R$ 8.400,00</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: Pátio & Boxes -->
+          <div id="tab-patio" class="tab-panel p-5">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="border border-slate-800 bg-panelAlt rounded p-4">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="font-mono text-xs text-slate-400">BOX-01 · CLIMATIZADO</span>
+                  <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/30">Cura PPF</span>
+                </div>
+                <div class="text-base font-semibold text-white">Porsche 911 Carrera S</div>
+                <div class="font-mono text-xs text-slate-400 mt-0.5">Placa: BRA-2E19 · Rafael M.</div>
+                <div class="mt-4">
+                  <div class="flex justify-between text-xs font-mono text-slate-400 mb-1.5">
+                    <span>Checklist Técnico</span>
+                    <span>14 / 18 itens</span>
+                  </div>
+                  <div class="w-full h-1.5 bg-[#0B0F17] rounded overflow-hidden">
+                    <div class="h-full bg-cobalt-600 w-[78%]"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="border border-slate-800 bg-panelAlt rounded p-4">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="font-mono text-xs text-slate-400">BOX-02 · POLIMENTO</span>
+                  <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/30">Em Polimento</span>
+                </div>
+                <div class="text-base font-semibold text-white">BMW M340i xDrive</div>
+                <div class="font-mono text-xs text-slate-400 mt-0.5">Placa: FGT-9K41 · Lucas T.</div>
+                <div class="mt-4">
+                  <div class="flex justify-between text-xs font-mono text-slate-400 mb-1.5">
+                    <span>Checklist Técnico</span>
+                    <span>9 / 15 itens</span>
+                  </div>
+                  <div class="w-full h-1.5 bg-[#0B0F17] rounded overflow-hidden">
+                    <div class="h-full bg-cobalt-600 w-[60%]"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="border border-slate-800 bg-panelAlt rounded p-4">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="font-mono text-xs text-slate-400">BOX-03 · DETALHAMENTO</span>
+                  <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">Aguardando Entrega</span>
+                </div>
+                <div class="text-base font-semibold text-white">Jeep Compass Limited</div>
+                <div class="font-mono text-xs text-slate-400 mt-0.5">Placa: HJK-7C12 · Bruno S.</div>
+                <div class="mt-4">
+                  <div class="flex justify-between text-xs font-mono text-slate-400 mb-1.5">
+                    <span>Checklist Técnico</span>
+                    <span>12 / 12 itens</span>
+                  </div>
+                  <div class="w-full h-1.5 bg-[#0B0F17] rounded overflow-hidden">
+                    <div class="h-full bg-emerald-500 w-full"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: Financeiro & Margem -->
+          <div id="tab-financeiro" class="tab-panel p-5">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
+              <div class="border border-slate-800 bg-panelAlt rounded p-4">
+                <div class="font-mono text-[11px] text-slate-400 uppercase">Faturamento (Semana)</div>
+                <div class="font-mono text-2xl font-bold text-white mt-1">R$ 13.250,00</div>
+              </div>
+              <div class="border border-slate-800 bg-panelAlt rounded p-4">
+                <div class="font-mono text-[11px] text-slate-400 uppercase">Custo de Insumos</div>
+                <div class="font-mono text-2xl font-bold text-slate-200 mt-1">R$ 2.180,00</div>
+              </div>
+              <div class="border border-slate-800 bg-panelAlt rounded p-4">
+                <div class="font-mono text-[11px] text-slate-400 uppercase">Margem Líquida / Hora Box</div>
+                <div class="font-mono text-2xl font-bold text-emerald-400 mt-1">R$ 230,62/h</div>
+              </div>
+            </div>
+
+            <div class="border border-slate-800 rounded overflow-x-auto">
+              <table class="w-full text-left text-xs font-mono">
+                <thead class="bg-[#0E1420] text-slate-400 border-b border-slate-800">
+                  <tr>
+                    <th class="px-4 py-2.5">PLACA</th>
+                    <th class="px-4 py-2.5">SERVIÇO</th>
+                    <th class="px-4 py-2.5">VALOR</th>
+                    <th class="px-4 py-2.5">INSUMOS</th>
+                    <th class="px-4 py-2.5">MARGEM</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800 text-slate-300">
+                  <tr>
+                    <td class="px-4 py-2.5 text-white">BRA-2E19</td>
+                    <td class="px-4 py-2.5 font-sans">PPF Full Front (3 dias)</td>
+                    <td class="px-4 py-2.5">R$ 8.400,00</td>
+                    <td class="px-4 py-2.5 text-slate-400">R$ 1.650,00</td>
+                    <td class="px-4 py-2.5 text-emerald-400">80,3%</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-2.5 text-white">FGT-9K41</td>
+                    <td class="px-4 py-2.5 font-sans">Vitrificação 9H (2 dias)</td>
+                    <td class="px-4 py-2.5">R$ 3.650,00</td>
+                    <td class="px-4 py-2.5 text-slate-400">R$ 410,00</td>
+                    <td class="px-4 py-2.5 text-emerald-400">88,7%</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-2.5 text-white">QWE-4A88</td>
+                    <td class="px-4 py-2.5 font-sans">Higienização + Ozônio</td>
+                    <td class="px-4 py-2.5">R$ 780,00</td>
+                    <td class="px-4 py-2.5 text-slate-400">R$ 85,00</td>
+                    <td class="px-4 py-2.5 text-emerald-400">89,1%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Diferenciais Reais (Asymmetric Bento Grid) -->
+    <section id="diferenciais" class="py-16 lg:py-20 border-b border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+          <div class="font-mono text-xs text-cobalt-600 uppercase tracking-wider mb-2">ENGENHARIA DE OPERAÇÃO</div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white tracking-[-0.03em]">
+            Construído para os gargalos reais de um estúdio de detailing
+          </h2>
+        </div>
+
+        <!-- Bento Grid with 1px Blueprint Dividers -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 border border-slate-800 bg-panel rounded-md overflow-hidden">
+          <!-- Card 1 (Large): Agendamento Multi-dias -->
+          <div class="lg:col-span-7 p-6 sm:p-8 border-b lg:border-r border-slate-800 flex flex-col justify-between">
+            <div>
+              <div class="font-mono text-xs text-slate-500 mb-3">01 / AGENDA MULTI-DIAS</div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-white tracking-[-0.02em] mb-3">
+                Agendamento multi-dias real por box, sem conflito
+              </h3>
+              <p class="text-sm sm:text-base text-slate-400 leading-relaxed">
+                Serviços de vitrificação cerâmica e aplicação de PPF ocupam o mesmo box por 2 a 4 dias seguidos. No DetailFlowCRM, você trava o box inteiro pelo período exato do serviço — impedindo que a recepção agende outro carro por cima.
               </p>
             </div>
-            <button type="button" class="btn btn-ghost btn-sm" id="tourZoomBtn">
-              🔍 Ampliar Tela
-            </button>
-          </div>
-
-          <ul class="tour-bullets" id="tourBullets">
-            <li>Abertura local instantânea no Windows</li>
-            <li>Acesso direto a Agenda, Caixa e Vistoria</li>
-            <li>Visual limpo focado na operação da loja</li>
-            <li>Auditoria e controle de permissões por usuário</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 8 Módulos Integrados -->
-  <section class="section section-alt" id="modulos">
-    <div class="container">
-      <div class="section-header">
-        <span class="eyebrow">Ecossistema Completo</span>
-        <h2 class="section-title">8 módulos integrados para profissionalizar cada etapa</h2>
-        <p class="section-subtitle">
-          Do momento em que o veículo entra no box até o lembrete de retorno 30 dias depois.
-        </p>
-      </div>
-
-      <div class="modules-grid">
-        <div class="module-card">
-          <div class="module-icon">📅</div>
-          <h4>Agenda, Boxes &amp; Orçamentos</h4>
-          <p>Limite diário inteligente, controle por aplicador, previsão do tempo na semana e fluxo completo de Orçamentos com aprovação em 1 clique.</p>
-        </div>
-        <div class="module-card">
-          <div class="module-icon">🛡️</div>
-          <h4>Vistoria 360° &amp; Assinatura</h4>
-          <p>Croqui interativo em 5 ângulos (Sedan, SUV, Picape e Moto), nível de combustível, fotos Antes/Depois e Termo assinado na tela.</p>
-        </div>
-        <div class="module-card">
-          <div class="module-icon">❖</div>
-          <h4>QR Code Pix &amp; SmartPOS</h4>
-          <p>Gere QR Code Pix oficial (Copia e Cola + WhatsApp) ou cobre direto na maquininha Mercado Pago e Pagar.me.</p>
-        </div>
-        <div class="module-card">
-          <div class="module-icon">💳</div>
-          <h4>Clube de Vantagens</h4>
-          <p>Crie planos e pacotes de lavagens recorrentes, controle créditos e validade e abata automaticamente na agenda.</p>
-        </div>
-        <div class="module-card">
-          <div class="module-icon">🧴</div>
-          <h4>Estoque por Porte &amp; Sujeira</h4>
-          <p>Baixa automática proporcional ao Porte do Veículo e Nível de Sujeira, com preço dinâmico e margem líquida real.</p>
-        </div>
-        <div class="module-card">
-          <div class="module-icon">📲</div>
-          <h4>WhatsApp, Lembretes &amp; Campanhas</h4>
-          <p>Lembrete de véspera automático, pós-venda, mensagens prontas e campanhas segmentadas com histórico completo.</p>
-        </div>
-        <div class="module-card">
-          <div class="module-icon">📊</div>
-          <h4>Relatório de Diretoria &amp; Caixa</h4>
-          <p>Lucro por hora de box ocupado, Ranking Top 20 clientes, clientes sumidos, fluxo de caixa e vales de funcionários.</p>
-        </div>
-        <div class="module-card">
-          <div class="module-icon">🧾</div>
-          <h4>OS A4/80mm, App Mobile &amp; Logs</h4>
-          <p>Impressão A4 e cupom 80mm, App Gerencial Mobile na rede local, auditoria completa e atualização automática do banco.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Simulador Interativo de Lucro Real -->
-  <section class="section" id="simulador">
-    <div class="container">
-      <div class="section-header">
-        <span class="eyebrow">Simulador Financeiro</span>
-        <h2 class="section-title">Quanto dinheiro você deixa na mesa sem controle de insumos e pós-venda?</h2>
-        <p class="section-subtitle">
-          Ajuste os números da sua estética automotiva e veja o impacto mensal estimado com o controle de consumo por lavagem + recorrência no WhatsApp.
-        </p>
-      </div>
-
-      <div class="sim-box">
-        <div>
-          <div class="sim-control">
-            <div class="sim-label-row">
-              <label for="carsRange">Veículos atendidos por mês</label>
-              <span class="sim-val" id="carsVal">25 veículos/mês</span>
-            </div>
-            <input type="range" id="carsRange" min="5" max="600" step="5" value="25" />
-          </div>
-
-          <div class="sim-control">
-            <div class="sim-label-row">
-              <label for="ticketRange">Ticket médio por veículo</label>
-              <span class="sim-val" id="ticketVal">R$ 250</span>
-            </div>
-            <input type="range" id="ticketRange" min="50" max="800" step="10" value="250" />
-          </div>
-
-          <div class="sim-control">
-            <div class="sim-label-row">
-              <label for="returnRange">Aumento de retorno via Pós-Venda WhatsApp</label>
-              <span class="sim-val" id="returnVal">+15% retorno</span>
-            </div>
-            <input type="range" id="returnRange" min="5" max="35" step="5" value="15" />
-          </div>
-
-          <p class="sim-note">
-            * Simulação conservadora considerando 6% de economia média ao controlar desperdício de insumos por lavagem + receita adicional gerada por lembretes automáticos de retorno.
-          </p>
-        </div>
-
-        <div class="sim-results">
-          <div class="sim-metric">
-            <div class="sim-metric-title">Faturamento Base</div>
-            <div class="sim-metric-num" id="resRevenue">R$ 16.800</div>
-          </div>
-          <div class="sim-metric">
-            <div class="sim-metric-title">Economia em Insumos</div>
-            <div class="sim-metric-num" id="resSaved">R$ 1.008</div>
-          </div>
-          <div class="sim-metric">
-            <div class="sim-metric-title">Extra com Pós-Venda</div>
-            <div class="sim-metric-num" id="resExtra">R$ 2.520</div>
-          </div>
-          <div class="sim-metric highlight">
-            <div class="sim-metric-title">Ganho Mensal Potencial com DetailFlowCRM</div>
-            <div class="sim-metric-num" id="resTotalGain">+ R$ 3.528/mês</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Comparativo -->
-  <section class="section section-alt" id="comparativo">
-    <div class="container">
-      <div class="section-header">
-        <span class="eyebrow">Comparativo Direto</span>
-        <h2 class="section-title">Caderno, Sistema na Nuvem Comum ou DetailFlowCRM?</h2>
-        <p class="section-subtitle">
-          Compare ponto a ponto o que muda na velocidade do atendimento e na segurança do seu caixa.
-        </p>
-      </div>
-
-      <div class="compare-wrap">
-        <table class="compare-table">
-          <thead>
-            <tr>
-              <th>Recurso Essencial</th>
-              <th>Caderno / Planilha</th>
-              <th>Sistema Genérico na Nuvem</th>
-              <th class="col-df">DetailFlowCRM</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Funciona 100% sem internet (offline)</td>
-              <td><span class="badge-yes">✓ Sim</span></td>
-              <td><span class="badge-no">✕ Trava se cair a rede</span></td>
-              <td class="col-df"><span class="badge-yes">✓ 100% Local &amp; Instantâneo</span></td>
-            </tr>
-            <tr>
-              <td>Vistoria 360° (Croqui 5 vistas + Assinatura)</td>
-              <td><span class="badge-no">✕ Não possui</span></td>
-              <td><span class="badge-mid">~ Básico ou pago à parte</span></td>
-              <td class="col-df"><span class="badge-yes">✓ Croqui 360° + Termo A4</span></td>
-            </tr>
-            <tr>
-              <td>Preço &amp; Estoque por Porte e Sujeira</td>
-              <td><span class="badge-no">✕ Manual e impreciso</span></td>
-              <td><span class="badge-no">✕ Só faturamento bruto</span></td>
-              <td class="col-df"><span class="badge-yes">✓ Baixa e margem automáticas</span></td>
-            </tr>
-            <tr>
-              <td>QR Code Pix + SmartPOS (MP / Pagar.me)</td>
-              <td><span class="badge-no">✕ Não possui</span></td>
-              <td><span class="badge-mid">~ Raro / complexo</span></td>
-              <td class="col-df"><span class="badge-yes">✓ Pix BR Code + Maquininha</span></td>
-            </tr>
-            <tr>
-              <td>Clube de Vantagens, Orçamentos &amp; WhatsApp</td>
-              <td><span class="badge-no">✕ Manual</span></td>
-              <td><span class="badge-mid">~ Sem lembrete nem clube</span></td>
-              <td class="col-df"><span class="badge-yes">✓ Véspera, pós-venda e pacotes</span></td>
-            </tr>
-            <tr>
-              <td>Relatório de Diretoria (Lucro/Hora &amp; Top 20)</td>
-              <td><span class="badge-no">✕ Não possui</span></td>
-              <td><span class="badge-no">✕ Relatórios genéricos</span></td>
-              <td class="col-df"><span class="badge-yes">✓ Lucro/hora + Clientes sumidos</span></td>
-            </tr>
-            <tr>
-              <td>Teste completo antes de decidir</td>
-              <td>—</td>
-              <td><span class="badge-mid">~ 7 dias limitados</span></td>
-              <td class="col-df"><span class="badge-yes">✓ 30 Dias Grátis Completos</span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- Como Começar + FAQ -->
-  <section class="section" id="faq">
-    <div class="container">
-      <div class="section-header">
-        <span class="eyebrow">Comece Hoje</span>
-        <h2 class="section-title">Da instalação ao primeiro veículo atendido em minutos</h2>
-      </div>
-
-      <div class="steps-grid">
-        <div class="step-card">
-          <span class="step-num">PASSO 01</span>
-          <h3>Baixe o Instalador Oficial</h3>
-          <p>Faça o download direto do pacote completo para Windows com licença Demo de 30 dias liberada.</p>
-          <a
-            href="https://github.com/detailflow-sistema/detailflow-sistema.github.io/releases/download/v3.5.12/Instalador_DetailFlow_v3.5.12.zip"
-            target="_blank"
-            rel="noopener"
-            class="btn btn-primary btn-sm"
-            style="margin-top: 16px;"
-          >
-            ⬇ Baixar Instalador v3.5.12 (.zip)
-          </a>
-        </div>
-        <div class="step-card">
-          <span class="step-num">PASSO 02</span>
-          <h3>Instale no seu PC Windows</h3>
-          <p>Instalação rápida com base pronta (marcas, modelos de veículos e estrutura completa) sem complicação técnica.</p>
-        </div>
-        <div class="step-card">
-          <span class="step-num">PASSO 03</span>
-          <h3>Teste 30 Dias na Rotina Real</h3>
-          <p>Use todas as funções na operação da sua estética — Agenda, Vistoria, Caixa, SmartPOS e Lucro Real — antes de decidir.</p>
-        </div>
-      </div>
-
-      <div class="section-header" style="margin-bottom: 36px;">
-        <h3 class="section-title" style="font-size: 2rem;">Dúvidas Frequentes</h3>
-      </div>
-
-      <div class="faq-list">
-        <div class="faq-item">
-          <button class="faq-q" type="button">
-            O sistema realmente funciona sem internet?
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-a">
-            <div class="faq-a-inner">
-              Sim! O DetailFlowCRM é instalado diretamente no seu computador Windows com banco de dados local. Mesmo que a internet da sua loja caia, você continua agendando, fazendo vistoria, fechando caixa e imprimindo OS normalmente. (A internet é usada apenas para envios externos como WhatsApp Web/API e SmartPOS online.)
+            <div class="mt-6 pt-4 border-t border-slate-800 flex flex-wrap gap-3 font-mono text-xs text-slate-300">
+              <span class="px-2.5 py-1 bg-[#0B0F17] border border-slate-800 rounded">Bloqueio automático de box</span>
+              <span class="px-2.5 py-1 bg-[#0B0F17] border border-slate-800 rounded">Previsão de entrega por etapa</span>
             </div>
           </div>
-        </div>
 
-        <div class="faq-item">
-          <button class="faq-q" type="button">
-            O teste grátis de 30 dias tem alguma limitação de recursos?
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-a">
-            <div class="faq-a-inner">
-              Nenhuma. Liberamos a versão Demo completa por 30 dias com todas as funcionalidades habilitadas para você validar o sistema na rotina real da sua estética antes de contratar.
+          <!-- Card 2 (Medium): Equipe e Permissões -->
+          <div class="lg:col-span-5 p-6 sm:p-8 border-b border-slate-800 flex flex-col justify-between">
+            <div>
+              <div class="font-mono text-xs text-slate-500 mb-3">02 / CONTROLE DE ACESSO</div>
+              <h3 class="font-display text-xl font-bold text-white tracking-[-0.02em] mb-3">
+                Gestão de equipe e permissões por cargo
+              </h3>
+              <p class="text-sm text-slate-400 leading-relaxed">
+                O aplicador acessa apenas a fila do pátio, o checklist técnico do carro e as observações de execução. O gerente e o proprietário têm acesso exclusivo ao caixa, custos de insumos, comissões e margem líquida.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-800 font-mono text-xs text-slate-400">
+              Perfis: <span class="text-slate-200">Aplicador · Recepção · Gerência</span>
             </div>
           </div>
-        </div>
 
-        <div class="faq-item">
-          <button class="faq-q" type="button">
-            Consigo acompanhar os números pelo celular?
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-a">
-            <div class="faq-a-inner">
-              Sim! O DetailFlowCRM conta com o App Gerencial Mobile que roda na sua rede local, permitindo acompanhar o movimento da loja e os números pelo celular sem custo adicional de nuvem.
+          <!-- Card 3 (Medium): Histórico por Placa -->
+          <div class="lg:col-span-5 p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-slate-800 flex flex-col justify-between">
+            <div>
+              <div class="font-mono text-xs text-slate-500 mb-3">03 / RASTREABILIDADE</div>
+              <h3 class="font-display text-xl font-bold text-white tracking-[-0.02em] mb-3">
+                Histórico completo por veículo e placa
+              </h3>
+              <p class="text-sm text-slate-400 leading-relaxed">
+                Consulte em segundos tudo o que já foi feito em qualquer carro: data da última vitrificação, produto aplicado, fotos de avarias pré-existentes na vistoria e manutenções recomendadas.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-800 font-mono text-xs text-slate-400">
+              Chave única: <span class="text-slate-200">Placa + Chassi + Vistoria 360°</span>
             </div>
           </div>
-        </div>
 
-        <div class="faq-item">
-          <button class="faq-q" type="button">
-            Quais impressoras e maquininhas são compatíveis?
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-a">
-            <div class="faq-a-inner">
-              As Ordens de Serviço e Recibos podem ser impressos tanto em impressoras comuns (formato A4) quanto em impressoras térmicas não-fiscais (cupom 80mm). Na maquininha, há integração SmartPOS para Mercado Pago e Pagar.me.
+          <!-- Card 4 (3 Compact Technical Pillars) -->
+          <div id="especificacoes" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-slate-800">
+            <div class="p-6">
+              <div class="font-mono text-xs text-cobalt-600 mb-2">OFFLINE-FIRST</div>
+              <h4 class="font-display text-base font-bold text-white mb-2">100% Local no PC</h4>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Banco de dados local no Windows. Se a internet do pátio cair, o estúdio continua operando sem travar.
+              </p>
             </div>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-q" type="button">
-            Como funciona o cálculo de Lucro Real por lavagem?
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-a">
-            <div class="faq-a-inner">
-              Você cadastra seus produtos (shampoos, ceras, APC, vitrificadores) com valor de embalagem e define o consumo médio por lavagem/serviço. O DetailFlowCRM cruza automaticamente o faturamento com o custo dos produtos gastos e comissões, mostrando o lucro líquido real na tela Custos e Lucro.
+            <div class="p-6">
+              <div class="font-mono text-xs text-cobalt-600 mb-2">VISTORIA 360°</div>
+              <h4 class="font-display text-base font-bold text-white mb-2">Croqui &amp; Assinatura</h4>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Registro fotográfico antes/depois, marcação de avarias no croqui de 5 vistas e assinatura digital do cliente.
+              </p>
+            </div>
+            <div class="p-6">
+              <div class="font-mono text-xs text-cobalt-600 mb-2">FINANCEIRO</div>
+              <h4 class="font-display text-base font-bold text-white mb-2">Pix &amp; SmartPOS</h4>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Fechamento de caixa, QR Code Pix, integração SmartPOS e cálculo automático de lucro real por hora de box.
+              </p>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- CTA Final -->
-  <section class="section">
-    <div class="container">
-      <div class="cta-banner">
-        <span class="eyebrow">30 Dias Grátis · Versão Completa</span>
-        <h2>Pronto para profissionalizar sua estética automotiva?</h2>
-        <p>
-          Agende uma demonstração rápida de 15 minutos ou peça agora o instalador gratuito de 30 dias e veja o DetailFlowCRM rodando no seu computador hoje mesmo.
-        </p>
-        <div class="cta-actions">
-          <a
-            href="https://github.com/detailflow-sistema/detailflow-sistema.github.io/releases/download/v3.5.12/Instalador_DetailFlow_v3.5.12.zip"
-            target="_blank"
-            rel="noopener"
-            class="btn btn-primary"
-          >
-            ⬇ Baixar Instalador v3.5.12 (Windows)
-          </a>
-          <a href="#telas" class="btn btn-ghost">
-            Ver Telas do Sistema
-          </a>
+    <!-- Final CTA Section -->
+    <section id="download" class="py-16 lg:py-20 bg-[#0B0F17]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="border border-slate-800 bg-panel rounded-md p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div class="max-w-2xl">
+            <div class="font-mono text-xs text-emerald-400 uppercase mb-2">DISPONÍVEL PARA WINDOWS 10 / 11</div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white tracking-[-0.03em] mb-3">
+              Teste o DetailFlowCRM v3.5.13 no seu estúdio por 30 dias
+            </h2>
+            <p class="text-sm sm:text-base text-slate-400 leading-relaxed">
+              Instalação direta no computador da recepção. Sem cartão de crédito, sem fidelidade e com todos os módulos liberados durante o período de avaliação.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-3 shrink-0">
+            <a
+              href="https://github.com/detailflow-sistema/detailflow-sistema.github.io/releases/download/v3.5.13/Instalador_DetailFlow_v3.5.13.zip"
+              target="_blank"
+              rel="noopener"
+              class="df-download-trigger inline-flex items-center justify-center gap-2.5 bg-cobalt-600 hover:bg-cobalt-700 text-white font-semibold text-sm sm:text-base px-6 py-3.5 rounded border border-cobalt-600 transition-colors duration-150"
+            >
+              <span>Baixar Instalador_DetailFlow_v3.5.13.zip</span>
+            </a>
+            <span class="font-mono text-xs text-slate-500 text-center lg:text-right">
+              Versão 3.5.13 · Demo completa de 30 dias
+            </span>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <!-- Footer -->
-  <footer class="footer">
-    <div class="container footer-inner">
-      <div class="brand">
-        <img src="assets/images/detailflow_logo_claro.png" alt="DetailFlowCRM" class="brand-logo" style="height: 30px;" />
+  <footer class="border-t border-slate-800 bg-[#0B0F17] py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <img src="assets/images/detailflow_logo_claro.png" alt="DetailFlowCRM" class="h-7 w-auto opacity-90" />
+        <span class="font-mono text-xs text-slate-500">v3.5.13</span>
       </div>
-      <div class="footer-meta">
-        DetailFlowCRM · Sistema para Estética Automotiva e Lava-Rápido
-      </div>
-      <div class="footer-links">
-        <a href="#diferenciais">Diferenciais</a>
-        <a href="#telas">Telas</a>
-        <a href="#simulador">Simulador</a>
-        <a href="#faq">FAQ</a>
+      <div class="text-xs text-slate-500 font-mono">
+        DetailFlowCRM · Gestão Operacional para Estética Automotiva
       </div>
     </div>
   </footer>
 
-  <!-- Floating Download Button -->
-  <a
-    href="https://github.com/detailflow-sistema/detailflow-sistema.github.io/releases/download/v3.5.12/Instalador_DetailFlow_v3.5.12.zip"
-    target="_blank"
-    rel="noopener"
-    class="wa-float"
-    aria-label="Baixar Demo Grátis de 30 dias do DetailFlowCRM"
-  >
-    ⬇ <span>Baixar Demo 30 Dias</span>
-  </a>
+  <!-- Download Lead Modal (Notificação privada via ntfy.sh) -->
+  <div id="dfDownloadModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="dfDlTitle">
+    <div class="w-full max-w-md bg-panel border border-slate-700 rounded-md p-6 relative text-slate-100">
+      <button type="button" id="dfDlClose" class="absolute top-4 right-4 w-8 h-8 rounded border border-slate-800 bg-[#0B0F17] text-slate-400 hover:text-white flex items-center justify-center transition-colors duration-150" aria-label="Fechar">
+        ✕
+      </button>
 
-  <!-- Lightbox Modal -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visualização ampliada da tela">
-    <div class="lightbox-content">
-      <button class="lightbox-close" id="lightboxClose" aria-label="Fechar visualização">✕</button>
-      <img id="lightboxImg" src="" alt="Tela ampliada do DetailFlowCRM" />
-    </div>
-  </div>
-
-  <!-- Download Lead Modal (Notificação privada via ntfy.sh apenas para o proprietário) -->
-  <style>
-    .df-dl-backdrop {
-      position: fixed; inset: 0; z-index: 9999;
-      background: rgba(2, 6, 23, 0.78);
-      backdrop-filter: blur(6px);
-      display: none; align-items: center; justify-content: center;
-      padding: 18px;
-    }
-    .df-dl-backdrop.open { display: flex; }
-    .df-dl-modal {
-      width: 100%; max-width: 440px;
-      background: linear-gradient(180deg, #0f172a 0%, #0b1220 100%);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      border-radius: 18px;
-      padding: 26px 24px 22px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-      color: #f1f5f9;
-      position: relative;
-      animation: dfModalPop 0.2s ease-out;
-    }
-    @keyframes dfModalPop {
-      from { opacity: 0; transform: translateY(10px) scale(0.97); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .df-dl-close {
-      position: absolute; top: 14px; right: 14px;
-      width: 32px; height: 32px; border-radius: 50%;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      background: rgba(15, 23, 42, 0.8); color: #cbd5e1;
-      font-size: 16px; cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .df-dl-close:hover { background: rgba(56, 189, 248, 0.18); color: #fff; }
-    .df-dl-badge {
-      display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
-      text-transform: uppercase; color: #38bdf8;
-      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.28);
-      padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
-    }
-    .df-dl-modal h3 { margin: 0 0 6px; font-size: 20px; color: #fff; }
-    .df-dl-sub { margin: 0 0 18px; font-size: 13.5px; color: #94a3b8; line-height: 1.45; }
-    .df-dl-field { margin-bottom: 13px; }
-    .df-dl-field label {
-      display: block; font-size: 12.5px; font-weight: 600; color: #cbd5e1; margin-bottom: 5px;
-    }
-    .df-dl-field input {
-      width: 100%; box-sizing: border-box;
-      padding: 11px 13px; border-radius: 10px;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      background: rgba(15, 23, 42, 0.9); color: #f8fafc;
-      font-size: 14px; outline: none; transition: border-color 0.15s;
-    }
-    .df-dl-field input:focus { border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15); }
-    .df-dl-submit {
-      width: 100%; margin-top: 6px; padding: 13px 16px;
-      border: none; border-radius: 11px; cursor: pointer;
-      background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
-      color: #fff; font-size: 15px; font-weight: 700;
-      box-shadow: 0 8px 24px rgba(14, 165, 233, 0.32);
-      transition: transform 0.15s, filter 0.15s;
-    }
-    .df-dl-submit:hover { filter: brightness(1.08); transform: translateY(-1px); }
-    .df-dl-submit:disabled { opacity: 0.65; cursor: wait; }
-    .df-dl-privacy {
-      margin: 12px 0 0; font-size: 11.5px; color: #64748b; text-align: center; line-height: 1.4;
-    }
-    .df-dl-done { display: none; text-align: center; padding: 10px 4px 4px; }
-    .df-dl-done.show { display: block; }
-    .df-dl-done h4 { margin: 0 0 8px; font-size: 18px; color: #4ade80; }
-    .df-dl-done p { margin: 0 0 16px; font-size: 13.5px; color: #cbd5e1; line-height: 1.5; }
-  </style>
-
-  <div class="df-dl-backdrop" id="dfDownloadModal" role="dialog" aria-modal="true" aria-labelledby="dfDlTitle">
-    <div class="df-dl-modal">
-      <button type="button" class="df-dl-close" id="dfDlClose" aria-label="Fechar">✕</button>
       <div id="dfDlFormWrap">
-        <span class="df-dl-badge">Demo Grátis · 30 Dias</span>
-        <h3 id="dfDlTitle">Baixar DetailFlowCRM v3.5.12</h3>
-        <p class="df-dl-sub">Informe seu nome para liberar o instalador completo para Windows (.zip).</p>
-        <form id="dfDlForm" autocomplete="on">
-          <div class="df-dl-field">
-            <label for="dfDlNome">Seu Nome *</label>
-            <input type="text" id="dfDlNome" name="nome" placeholder="Ex.: Carlos Silva" required maxlength="80" />
+        <span class="inline-block font-mono text-[11px] uppercase tracking-wider text-cobalt-600 bg-[#0B0F17] border border-slate-800 px-2.5 py-1 rounded mb-3">
+          Demo Grátis · 30 Dias
+        </span>
+        <h3 id="dfDlTitle" class="font-display text-xl font-bold text-white mb-1">Baixar DetailFlowCRM v3.5.13</h3>
+        <p class="text-xs text-slate-400 mb-5">Informe seu nome para liberar o instalador completo para Windows (.zip).</p>
+
+        <form id="dfDlForm" autocomplete="on" class="space-y-3.5">
+          <div>
+            <label for="dfDlNome" class="block text-xs font-medium text-slate-300 mb-1">Seu Nome *</label>
+            <input type="text" id="dfDlNome" name="nome" placeholder="Ex.: Carlos Silva" required maxlength="80" class="w-full px-3 py-2.5 rounded bg-[#0B0F17] border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cobalt-600" />
           </div>
-          <div class="df-dl-field">
-            <label for="dfDlWhats">Seu WhatsApp (opcional)</label>
-            <input type="tel" id="dfDlWhats" name="whatsapp" placeholder="(11) 99999-9999" maxlength="20" />
+          <div>
+            <label for="dfDlWhats" class="block text-xs font-medium text-slate-300 mb-1">Seu WhatsApp (opcional)</label>
+            <input type="tel" id="dfDlWhats" name="whatsapp" placeholder="(11) 99999-9999" maxlength="20" class="w-full px-3 py-2.5 rounded bg-[#0B0F17] border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cobalt-600" />
           </div>
-          <div class="df-dl-field">
-            <label for="dfDlEstetica">Nome da Estética / Lava-Rápido (opcional)</label>
-            <input type="text" id="dfDlEstetica" name="estetica" placeholder="Ex.: Studio Car Detail" maxlength="80" />
+          <div>
+            <label for="dfDlEstetica" class="block text-xs font-medium text-slate-300 mb-1">Nome da Estética / Lava-Rápido (opcional)</label>
+            <input type="text" id="dfDlEstetica" name="estetica" placeholder="Ex.: Studio Car Detail" maxlength="80" class="w-full px-3 py-2.5 rounded bg-[#0B0F17] border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cobalt-600" />
           </div>
-          <button type="submit" class="df-dl-submit" id="dfDlBtn">⬇ Liberar Download Agora</button>
-          <p class="df-dl-privacy">🔒 Não enviamos mensagens automáticas nem spam. Download direto e seguro.</p>
+          <button type="submit" id="dfDlBtn" class="w-full bg-cobalt-600 hover:bg-cobalt-700 text-white font-semibold text-sm py-3 rounded transition-colors duration-150">
+            Liberar Download Agora
+          </button>
+          <p class="text-[11px] text-slate-500 text-center">Download direto e seguro. Sem spam.</p>
         </form>
       </div>
-      <div class="df-dl-done" id="dfDlDone">
-        <h4>✅ Download Liberado!</h4>
-        <p>O instalador <strong>DetailFlowCRM v3.5.12</strong> foi aberto em uma nova aba. Se não abriu automaticamente, clique no botão abaixo:</p>
-        <a id="dfDlDirectLink" href="#" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%; justify-content:center;">
-          ⬇ Abrir Link do Instalador (.zip)
+
+      <div id="dfDlDone" class="hidden text-center py-4">
+        <h4 class="font-display text-lg font-bold text-emerald-400 mb-2">Download Liberado</h4>
+        <p class="text-xs text-slate-300 mb-4 leading-relaxed">
+          O instalador <strong>DetailFlowCRM v3.5.13</strong> foi aberto em uma nova aba. Caso não tenha iniciado, clique abaixo:
+        </p>
+        <a id="dfDlDirectLink" href="#" target="_blank" rel="noopener" class="inline-flex w-full items-center justify-center bg-cobalt-600 hover:bg-cobalt-700 text-white font-semibold text-sm py-2.5 rounded transition-colors duration-150">
+          Abrir Link do Instalador (.zip)
         </a>
       </div>
     </div>
   </div>
 
+  <!-- Modular Interactive Scripts -->
   <script>
+    // Mobile Menu Toggle
     (function () {
-      const NTFY_TOPIC = "detailflow-downloads-andre-7x9k2m";
-      const modal = document.getElementById("dfDownloadModal");
-      const closeBtn = document.getElementById("dfDlClose");
-      const formWrap = document.getElementById("dfDlFormWrap");
-      const form = document.getElementById("dfDlForm");
-      const doneBox = document.getElementById("dfDlDone");
-      const directLink = document.getElementById("dfDlDirectLink");
-      const nomeInput = document.getElementById("dfDlNome");
-      const whatsInput = document.getElementById("dfDlWhats");
-      const esteticaInput = document.getElementById("dfDlEstetica");
-      const submitBtn = document.getElementById("dfDlBtn");
-      let targetUrl = "https://github.com/detailflow-sistema/detailflow-sistema.github.io/releases/download/v3.5.12/Instalador_DetailFlow_v3.5.12.zip";
+      const btn = document.getElementById('mobileMenuBtn');
+      const menu = document.getElementById('mobileMenu');
+      if (btn && menu) {
+        btn.addEventListener('click', () => menu.classList.toggle('hidden'));
+        menu.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => menu.classList.add('hidden'));
+        });
+      }
+    })();
+
+    // Mockup Tabs & Timeline Inspector
+    (function () {
+      const tabs = document.querySelectorAll('.mockup-tab');
+      const panels = document.querySelectorAll('.tab-panel');
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const target = tab.getAttribute('data-tab');
+          tabs.forEach((t) => {
+            t.classList.remove('bg-cobalt-600', 'text-white');
+            t.classList.add('text-slate-400');
+            t.setAttribute('aria-selected', 'false');
+          });
+          tab.classList.add('bg-cobalt-600', 'text-white');
+          tab.classList.remove('text-slate-400');
+          tab.setAttribute('aria-selected', 'true');
+
+          panels.forEach((p) => p.classList.remove('active'));
+          const activePanel = document.getElementById('tab-' + target);
+          if (activePanel) activePanel.classList.add('active');
+        });
+      });
+
+      const items = document.querySelectorAll('.timeline-item');
+      const inspPlate = document.getElementById('inspPlate');
+      const inspCar = document.getElementById('inspCar');
+      const inspService = document.getElementById('inspService');
+      const inspStatus = document.getElementById('inspStatus');
+      const inspValue = document.getElementById('inspValue');
+
+      items.forEach((item) => {
+        item.addEventListener('click', () => {
+          if (inspPlate) inspPlate.textContent = item.dataset.plate || '';
+          if (inspCar) inspCar.textContent = item.dataset.car || '';
+          if (inspService) inspService.textContent = item.dataset.service || '';
+          if (inspStatus) inspStatus.textContent = item.dataset.status || '';
+          if (inspValue) inspValue.textContent = item.dataset.value || '';
+        });
+      });
+    })();
+
+    // Download Lead Modal & ntfy.sh Notification
+    (function () {
+      const NTFY_TOPIC = 'detailflow-downloads-andre-7x9k2m';
+      const modal = document.getElementById('dfDownloadModal');
+      const closeBtn = document.getElementById('dfDlClose');
+      const formWrap = document.getElementById('dfDlFormWrap');
+      const form = document.getElementById('dfDlForm');
+      const doneBox = document.getElementById('dfDlDone');
+      const directLink = document.getElementById('dfDlDirectLink');
+      const nomeInput = document.getElementById('dfDlNome');
+      const whatsInput = document.getElementById('dfDlWhats');
+      const esteticaInput = document.getElementById('dfDlEstetica');
+      const submitBtn = document.getElementById('dfDlBtn');
+      let targetUrl = 'https://github.com/detailflow-sistema/detailflow-sistema.github.io/releases/download/v3.5.13/Instalador_DetailFlow_v3.5.13.zip';
 
       function abrirModal(url) {
         if (url) targetUrl = url;
         directLink.href = targetUrl;
-        formWrap.style.display = "block";
-        doneBox.classList.remove("show");
+        formWrap.classList.remove('hidden');
+        doneBox.classList.add('hidden');
         submitBtn.disabled = false;
-        submitBtn.textContent = "⬇ Liberar Download Agora";
-        modal.classList.add("open");
-        setTimeout(() => nomeInput.focus(), 80);
-      }
-      function fecharModal() {
-        modal.classList.remove("open");
+        submitBtn.textContent = 'Liberar Download Agora';
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        setTimeout(() => nomeInput.focus(), 60);
       }
 
-      document.querySelectorAll('a[href*="1drv.ms"]').forEach((link) => {
-        if (link.id === "dfDlDirectLink") return;
-        link.addEventListener("click", (e) => {
+      function fecharModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      document.querySelectorAll('.df-download-trigger').forEach((link) => {
+        link.addEventListener('click', (e) => {
           e.preventDefault();
           abrirModal(link.href);
         });
       });
 
-      closeBtn.addEventListener("click", fecharModal);
-      modal.addEventListener("click", (e) => { if (e.target === modal) fecharModal(); });
-      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && modal.classList.contains("open")) fecharModal(); });
+      closeBtn.addEventListener('click', fecharModal);
+      modal.addEventListener('click', (e) => { if (e.target === modal) fecharModal(); });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) fecharModal();
+      });
 
-      whatsInput.addEventListener("input", () => {
-        let v = whatsInput.value.replace(/\D/g, "").slice(0, 11);
-        if (v.length > 6) v = `(${v.slice(0,2)}) ${v.slice(2,7)}-${v.slice(7)}`;
-        else if (v.length > 2) v = `(${v.slice(0,2)}) ${v.slice(2)}`;
+      whatsInput.addEventListener('input', () => {
+        let v = whatsInput.value.replace(/\D/g, '').slice(0, 11);
+        if (v.length > 6) v = `(${v.slice(0, 2)}) ${v.slice(2, 7)}-${v.slice(7)}`;
+        else if (v.length > 2) v = `(${v.slice(0, 2)}) ${v.slice(2)}`;
         whatsInput.value = v;
       });
 
-      function detectarDispositivo() {
-        const ua = navigator.userAgent || "";
-        if (/Android/i.test(ua)) return "Android";
-        if (/iPhone|iPad|iPod/i.test(ua)) return "iPhone/iOS";
-        if (/Windows/i.test(ua)) return "Windows";
-        if (/Mac/i.test(ua)) return "Mac";
-        if (/Linux/i.test(ua)) return "Linux";
-        return "Outro";
-      }
-
-      async function obterCidade() {
-        try {
-          const ctrl = new AbortController();
-          const t = setTimeout(() => ctrl.abort(), 1600);
-          const r = await fetch("https://ipapi.co/json/", { signal: ctrl.signal });
-          clearTimeout(t);
-          if (!r.ok) return "Não informada";
-          const j = await r.json();
-          const partes = [j.city, j.region_code].filter(Boolean);
-          return partes.length ? partes.join("/") : "Não informada";
-        } catch (_) {
-          return "Não informada";
-        }
-      }
-
-      form.addEventListener("submit", async (e) => {
+      form.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const nome = (nomeInput.value || "").trim();
+        const nome = (nomeInput.value || '').trim();
         if (!nome) { nomeInput.focus(); return; }
-        const whatsRaw = (whatsInput.value || "").trim();
-        const whatsDigits = whatsRaw.replace(/\D/g, "");
-        const estetica = (esteticaInput.value || "").trim();
+        const whatsRaw = (whatsInput.value || '').trim();
+        const whatsDigits = whatsRaw.replace(/\D/g, '');
+        const estetica = (esteticaInput.value || '').trim();
 
         submitBtn.disabled = true;
-        submitBtn.textContent = "Liberando download...";
-
-        // Abre o download imediatamente no gesto do clique (evita bloqueio de popup)
-        window.open(targetUrl, "_blank", "noopener");
-
-        const cidade = await obterCidade();
-        const agora = new Date().toLocaleString("pt-BR");
-        const dispositivo = detectarDispositivo();
-        const origem = document.referrer ? document.referrer : "Acesso direto";
+        submitBtn.textContent = 'Liberando download...';
+        window.open(targetUrl, '_blank', 'noopener');
 
         const linhas = [
           `Nome: ${nome}`,
-          `WhatsApp: ${whatsRaw || "Não informado"}`,
-          `Estética: ${estetica || "Não informada"}`,
-          `Local: ${cidade} | ${dispositivo}`,
-          `Origem: ${origem}`,
-          `Data/Hora: ${agora}`
+          `WhatsApp: ${whatsRaw || 'Não informado'}`,
+          `Estética: ${estetica || 'Não informada'}`,
+          `Data/Hora: ${new Date().toLocaleString('pt-BR')}`
         ];
 
         const headers = {
-          "Title": "Novo Download DetailFlowCRM v3.5.12",
-          "Priority": "high",
-          "Tags": "car,inbox_tray"
+          'Title': 'Novo Download DetailFlowCRM v3.5.13',
+          'Priority': 'high',
+          'Tags': 'car,inbox_tray'
         };
         if (whatsDigits.length >= 10) {
-          const foneWa = whatsDigits.startsWith("55") ? whatsDigits : "55" + whatsDigits;
-          const msgOi = encodeURIComponent(`Olá ${nome}! Vi que você baixou o DetailFlowCRM v3.5.12. Se precisar de ajuda na instalação ou quiser tirar dúvidas, estou por aqui!`);
-          headers["Actions"] = `view, Chamar no WhatsApp, https://wa.me/${foneWa}?text=${msgOi}`;
+          const foneWa = whatsDigits.startsWith('55') ? whatsDigits : '55' + whatsDigits;
+          const msgOi = encodeURIComponent(`Olá ${nome}! Vi que você baixou o DetailFlowCRM v3.5.13. Se precisar de ajuda na instalação, estou por aqui!`);
+          headers['Actions'] = `view, Chamar no WhatsApp, https://wa.me/${foneWa}?text=${msgOi}`;
         }
 
         try {
-          await fetch(`https://ntfy.sh/${NTFY_TOPIC}`, {
-            method: "POST",
-            headers,
-            body: linhas.join("\n")
-          });
-        } catch (_) {
-          // Nunca bloqueia o usuário se a rede oscilar
-        }
+          await fetch(`https://ntfy.sh/${NTFY_TOPIC}`, { method: 'POST', headers, body: linhas.join('\n') });
+        } catch (_) {}
 
-        formWrap.style.display = "none";
-        doneBox.classList.add("show");
+        formWrap.classList.add('hidden');
+        doneBox.classList.remove('hidden');
       });
     })();
   </script>
-
-  <script src="script.js?v=3.1.03"></script>
 </body>
 </html>
