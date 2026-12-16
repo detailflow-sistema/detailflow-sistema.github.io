@@ -1,9 +1,9 @@
 {
-  "versao": "3.5.11",
+  "versao": "3.5.12",
   "versao_instalador": "3.0.1",
-  "url_download": "https://github.com/detailflow-sistema/detailflow-sistema.github.io/releases/download/v3.5.11/Instalador_DetailFlow_v3.5.11.zip",
+  "url_download": "https://github.com/detailflow-sistema/detailflow-sistema.github.io/releases/download/v3.5.12/Instalador_DetailFlow_v3.5.12.zip",
   "url_site": "https://detailflow-sistema.github.io/",
-  "novidades": "Versão 3.5.11: Login obrigatório sempre que o sistema for fechado e reaberto, invalidando sessões antigas a cada inicialização do servidor.",
-  "url_update": "https://github.com/detailflow-sistema/detailflow-sistema.github.io/releases/download/v3.5.11/Update_DetailFlow_v3.5.11.zip",
-  "sha256_update": "b648cdadfc0a0790581905ffc7004a022f8ad16bb524e97db854a90374dcc73a"
+  "novidades": "Versão 3.5.12: Endurecimento de segurança do sistema de licenças (validação Ed25519 no servidor, anti-replay, trava de relógio UTC e suporte a planos com vencimento).",
+  "url_update": "https://github.com/detailflow-sistema/detailflow-sistema.github.io/releases/download/v3.5.12/Update_DetailFlow_v3.5.12.zip",
+  "sha256_update": "b9f41c2d78ee83066ff8afc6347855e0580eadf3dec851da06fedf02d4cf45f4"
 }
