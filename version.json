@@ -1,8 +1,8 @@
 {
-  "versao": "3.5.07",
-  "url_download": "https://github.com/detailflow-sistema/detailflow-sistema.github.io/releases/download/v3.5.07/Instalador_DetailFlow_v3.5.07.zip",
+  "versao": "3.5.08",
+  "url_download": "https://github.com/detailflow-sistema/detailflow-sistema.github.io/releases/download/v3.5.08/Instalador_DetailFlow_v3.5.08.zip",
   "url_site": "https://detailflow-sistema.github.io/",
-  "novidades": "Versão 3.5.07: Atualização automática em 1 clique direto pelo sistema (sem wizard), com validação SHA-256, backup e rollback automático.",
-  "url_update": "https://github.com/detailflow-sistema/detailflow-sistema.github.io/releases/download/v3.5.07/Update_DetailFlow_v3.5.07.zip",
-  "sha256_update": "246627393cb7e9d019c9b99019b309e5346720e0d2ecb1c207e73f977f62cee7"
+  "novidades": "Versão 3.5.08: Atualização transparente em 1 clique com validação SHA-256, backup e rollback automático.",
+  "url_update": "https://github.com/detailflow-sistema/detailflow-sistema.github.io/releases/download/v3.5.08/Update_DetailFlow_v3.5.08.zip",
+  "sha256_update": "bb697f582bb09b1737c0ece7a47c18284c9b7f0806b2a5c2e1cef22dde4e5f68"
 }
