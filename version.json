@@ -1,8 +1,9 @@
 {
-  "versao": "3.5.08",
-  "url_download": "https://github.com/detailflow-sistema/detailflow-sistema.github.io/releases/download/v3.5.08/Instalador_DetailFlow_v3.5.08.zip",
+  "versao": "3.5.09",
+  "versao_instalador": "3.0.1",
+  "url_download": "https://github.com/detailflow-sistema/detailflow-sistema.github.io/releases/download/v3.5.09/Instalador_DetailFlow_v3.5.09.zip",
   "url_site": "https://detailflow-sistema.github.io/",
-  "novidades": "Versão 3.5.08: Atualização transparente em 1 clique com validação SHA-256, backup e rollback automático.",
-  "url_update": "https://github.com/detailflow-sistema/detailflow-sistema.github.io/releases/download/v3.5.08/Update_DetailFlow_v3.5.08.zip",
-  "sha256_update": "bb697f582bb09b1737c0ece7a47c18284c9b7f0806b2a5c2e1cef22dde4e5f68"
+  "novidades": "Versão 3.5.09 (Instalador v3.0.1): Instalador 100% offline-first com Python 3.12, VC++ x64, ODBC 17, SQL Server Express, preflight de hardware/SO, smoke test automático e diagnóstico em formato prompt.",
+  "url_update": "https://github.com/detailflow-sistema/detailflow-sistema.github.io/releases/download/v3.5.09/Update_DetailFlow_v3.5.09.zip",
+  "sha256_update": "9f33aad2779f602c3c023772776bc3d67a59f9f1f6e18fd8ff8cffb2c55e3217"
 }
