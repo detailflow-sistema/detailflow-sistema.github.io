@@ -5,5 +5,5 @@
   "url_site": "https://detailflow-sistema.github.io/",
   "novidades": "Versão 3.5.14: Instalador enxuto (<90 MB) com SQL Server LocalDB + ODBC 17 embutidos, resolução automática de SqlLocalDB.exe, blindagem nativa Nuitka e nova landing page.",
   "url_update": "https://github.com/detailflow-sistema/detailflow-sistema.github.io/releases/download/v3.5.14/Update_DetailFlow_v3.5.14.zip",
-  "sha256_update": "33b76a57a01c046abd9da3ad4418b4a4352e1ae92db6fa5c336d3e9248c73adc"
+  "sha256_update": "a1662e8496ddfe70c296844d9fd999e7480fc7f6a0b5f69ee814a76cc754b2f0"
 }
