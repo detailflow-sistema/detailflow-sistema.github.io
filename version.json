@@ -1,9 +1,9 @@
 {
-  "versao": "3.5.16",
+  "versao": "3.5.17",
   "versao_instalador": "3.0.1",
-  "url_download": "https://github.com/detailflow-sistema/detailflow-sistema.github.io/releases/download/v3.5.16/Instalador_DetailFlow_v3.5.16.zip",
+  "url_download": "https://github.com/detailflow-sistema/detailflow-sistema.github.io/releases/download/v3.5.17/Instalador_DetailFlow_v3.5.17.zip",
   "url_site": "https://detailflow-sistema.github.io/",
-  "novidades": "Versão 3.5.16: Base padrão pré-parametrizada, serviços adicionais em linha única, Evolution API v2.2.3, SQL Server 2022 LocalDB + ODBC 17 embutidos e blindagem nativa Nuitka.",
-  "url_update": "https://github.com/detailflow-sistema/detailflow-sistema.github.io/releases/download/v3.5.16/Update_DetailFlow_v3.5.16.zip",
-  "sha256_update": "2419ae694ba505815892cbbca056bcca4ed9134b3391ea025d63cb032a90edf6"
+  "novidades": "Versão 3.5.17: Melhorias gerais, correções de interface e estabilidade, Evolution API v2.2.3, SQL Server 2022 LocalDB + ODBC 17 embutidos e blindagem nativa Nuitka.",
+  "url_update": "https://github.com/detailflow-sistema/detailflow-sistema.github.io/releases/download/v3.5.17/Update_DetailFlow_v3.5.17.zip",
+  "sha256_update": "7ef31a37ef2a8026d903df7848356fdec277712cc49de941fd48a93f8747c92b"
 }
