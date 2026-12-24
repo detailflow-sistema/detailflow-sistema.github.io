@@ -1,9 +1,9 @@
 {
-  "versao": "3.6.01",
+  "versao": "3.7.00",
   "versao_instalador": "3.0.1",
-  "url_download": "https://github.com/detailflow-sistema/detailflow-sistema.github.io/releases/download/v3.6.01/Instalador_DetailFlow_v3.6.01.zip",
+  "url_download": "https://github.com/detailflow-sistema/detailflow-sistema.github.io/releases/download/v3.7.00/Instalador_DetailFlow_v3.7.00.zip",
   "url_site": "https://detailflow-sistema.github.io/",
   "novidades": "Versão 3.6.00: Auditoria e trava de caixa fechado, edição/estorno/recorrência e exportação Excel (CSV)/PDF no Fluxo de Caixa, blindagem RBAC completa, trava de OS paga, 14 Fichas Técnicas pré-configuradas e Python portátil embutido.",
-  "url_update": "https://github.com/detailflow-sistema/detailflow-sistema.github.io/releases/download/v3.6.01/Update_DetailFlow_v3.6.01.zip",
-  "sha256_update": "91199528a4607595d62b2cb15efe84e64d803c7158d1e841675480136a92dda4"
+  "url_update": "https://github.com/detailflow-sistema/detailflow-sistema.github.io/releases/download/v3.7.00/Update_DetailFlow_v3.7.00.zip",
+  "sha256_update": "2ff7e71417e20297d448c8ea7feaa0e1bf096106d7ebcd44da8e2d0135db3046"
 }
