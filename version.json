@@ -5,5 +5,6 @@
   "url_site": "https://detailflow-sistema.github.io/",
   "novidades": "Versão 3.7.01: Blindagem reforçada do licenciamento (timeout/retry CIM, filtro de disco fixo contra USB/HD externo, fallback de identidade persistida e validação estrita de fingerprint no servidor).",
   "url_update": "https://github.com/detailflow-sistema/detailflow-sistema.github.io/releases/download/v3.7.01/Update_DetailFlow_v3.7.01.zip",
-  "sha256_update": "b3ee824a2f6b5c2582fa2c96f13fe18dbbcb6327eb9c3e896bf55ec9c7d59be3"
+  "sha256_update": "0c9a40bec4537b1eb0feca05e9f085e0bb92deb1cf8280696c8712d382d260b1",
+  "assinatura_update": "M3NVUYAUv5Gnfxtop+OIwb7aVrbLDIWw2QIr3WkrComqKmD5rbCQUmXRy5JY0YkfYwbZYVGW3HWNbUT6Z4D6Aw=="
 }
